@@ -1,0 +1,576 @@
+{
+ "id": "8fa618a9-c845-4e68-b2c3-6206edb2752c",
+ "revision": 0,
+ "last_node_id": 21,
+ "last_link_id": 32,
+ "nodes": [
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    -344.26669650607533,
+    324.1333109537761
+   ],
+   "size": [
+    525,
+    895
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "label": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      19,
+      30
+     ]
+    },
+    {
+     "label": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core",
+    "#sdppp_simple_content": "canvas",
+    "#sdppp_label": "",
+    "ver": "0.45.6",
+    "#sdppp_variant": "default",
+    "#sdppp_simple_boundary": "canvas",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.8"
+    },
+    "widget_ue_connectable": {},
+    "#sdppp_simple_mask": "canvas",
+    "guhaiImageValue": "ab49046c91e34422dd07b5190382a2cd67806cbe09458f7835fc5a000412ada3.png"
+   },
+   "widgets_values": [
+    "ab49046c91e34422dd07b5190382a2cd67806cbe09458f7835fc5a000412ada3.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "ab49046c91e34422dd07b5190382a2cd67806cbe09458f7835fc5a000412ada3.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 3,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    725.7333034939251,
+    309.1333109537761
+   ],
+   "size": [
+    815,
+    925
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "label": "图像_A",
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 31
+    },
+    {
+     "dir": 3,
+     "label": "图像_B",
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "name": "images",
+     "shape": 3,
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "dir": 4,
+     "name": "images",
+     "shape": 3,
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "comparer_mode": "Slide",
+    "cnr_id": "rgthree-comfy",
+    "ver": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.8"
+    },
+    "widget_ue_connectable": {}
+   },
+   "widgets_values": [
+    []
+   ],
+   "widgets_values_named": {
+    "rgthree_comparer": {
+     "images": [
+      {
+       "name": "A",
+       "selected": true,
+       "url": "/view?filename=rgthree.compare._temp_zayzf_00021_ooovo_1795748994.jpg&type=temp&size=15486.49&width=3072&height=3072&label=Normal&score=0&auditDecision=PASS&auditRequestId=20261127110955790260BD2A013D54585F&cos_url=https%3A%2F%2Frh-comfyui01.tos-cn-beijing.volces.com%2F83b6ab85b9aeb2ee7d7af0a376e2aeaa%2Ftemp%2Frgthree.compare._temp_zayzf_00021_ooovo_1795748994.jpg&storageProvider=tos&bucket=rh-comfyui01&objectKey=83b6ab85b9aeb2ee7d7af0a376e2aeaa%2Ftemp%2Frgthree.compare._temp_zayzf_00021_ooovo_1795748994.jpg&metadata=%5Bobject+Object%5D&subfolder=&rand=0.40976126569799565&Rh-Comfy-Auth=eyJ1c2VySWQiOiI4M2I2YWI4NWI5YWViMmVlN2Q3YWYwYTM3NmUyYWVhYSIsInNpZ25FeHBpcmUiOjE3OTYzNTE0NDU5ODQsInRzIjoxNzk1NzQ2NjQ1OTg0LCJzaWduIjoiYjE0MzY1Yzk5Nzk4MzlmMzcxMzJhZjk5OWZiM2UyMzMifQ==&Rh-Identify=83b6ab85b9aeb2ee7d7af0a376e2aeaa",
+       "img": {}
+      },
+      {
+       "name": "B",
+       "selected": true,
+       "url": "/view?filename=rgthree.compare._temp_zayzf_00022_lovha_1795748997.jpg&type=temp&size=85.54&width=1536&height=1536&label=Normal&score=0&auditDecision=PASS&auditRequestId=20261127110957A9C7194D874F84507414&cos_url=https%3A%2F%2Frh-comfyui01.tos-cn-beijing.volces.com%2F83b6ab85b9aeb2ee7d7af0a376e2aeaa%2Ftemp%2Frgthree.compare._temp_zayzf_00022_lovha_1795748997.jpg&storageProvider=tos&bucket=rh-comfyui01&objectKey=83b6ab85b9aeb2ee7d7af0a376e2aeaa%2Ftemp%2Frgthree.compare._temp_zayzf_00022_lovha_1795748997.jpg&metadata=%5Bobject+Object%5D&subfolder=&rand=0.5517483797282013&Rh-Comfy-Auth=eyJ1c2VySWQiOiI4M2I2YWI4NWI5YWViMmVlN2Q3YWYwYTM3NmUyYWVhYSIsInNpZ25FeHBpcmUiOjE3OTYzNTE0NDU5ODQsInRzIjoxNzk1NzQ2NjQ1OTg0LCJzaWduIjoiYjE0MzY1Yzk5Nzk4MzlmMzcxMzJhZjk5OWZiM2UyMzMifQ==&Rh-Identify=83b6ab85b9aeb2ee7d7af0a376e2aeaa",
+       "img": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "孤海注释",
+   "pos": [
+    300,
+    -30
+   ],
+   "size": [
+    1010,
+    95
+   ],
+   "flags": {
+    "allow_interaction": true,
+    "pinned": true
+   },
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "text": "Minimax H3 图像高清修复 分块",
+    "fontSize": 62,
+    "fontColor": "#C8C8C8",
+    "backgroundColor": "#1B4669",
+    "backgroundAlpha": 0,
+    "borderRadius": 20,
+    "padding": 12,
+    "lineHeight": 1.4,
+    "textAlign": "center",
+    "stroke": true,
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.8"
+    },
+    "widget_ue_connectable": {}
+   },
+   "color": "#fff0",
+   "bgcolor": "transparent"
+  },
+  {
+   "id": 18,
+   "type": "SaveImage",
+   "pos": [
+    1596.5656120968601,
+    325.47225216413926
+   ],
+   "size": [
+    412.315837535677,
+    497.64925337418856
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "图像",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image_urls",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "widget_ue_connectable": {}
+   },
+   "widgets_values": [
+    "Minimax-H3高清放大"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Minimax-H3高清放大"
+   }
+  },
+  {
+   "id": 20,
+   "type": "Minimax H3 图像高清修复 分块",
+   "pos": [
+    231.88205070994837,
+    322.4411479547
+   ],
+   "size": [
+    424.0510598123021,
+    557.7923134273718
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "图像",
+     "name": "图像",
+     "type": "IMAGE",
+     "link": 30
+    },
+    {
+     "label": "模型",
+     "name": "模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "模型"
+     },
+     "link": null
+    },
+    {
+     "label": "CLIP",
+     "name": "CLIP",
+     "type": "COMBO",
+     "widget": {
+      "name": "CLIP"
+     },
+     "link": null
+    },
+    {
+     "label": "VAE",
+     "name": "VAE",
+     "type": "COMBO",
+     "widget": {
+      "name": "VAE"
+     },
+     "link": null
+    },
+    {
+     "label": "LoRA",
+     "name": "LoRA",
+     "type": "COMBO",
+     "widget": {
+      "name": "LoRA"
+     },
+     "link": null
+    },
+    {
+     "label": "LoRA强度",
+     "name": "LoRA强度",
+     "type": "FLOAT",
+     "widget": {
+      "name": "LoRA强度"
+     },
+     "link": null
+    },
+    {
+     "label": "提示词",
+     "name": "提示词",
+     "type": "STRING",
+     "widget": {
+      "name": "提示词"
+     },
+     "link": null
+    },
+    {
+     "label": "输出长边",
+     "name": "输出长边",
+     "type": "INT",
+     "widget": {
+      "name": "输出长边"
+     },
+     "link": null
+    },
+    {
+     "label": "分块尺寸",
+     "name": "分块尺寸",
+     "type": "INT",
+     "widget": {
+      "name": "分块尺寸"
+     },
+     "link": null
+    },
+    {
+     "label": "视觉编码尺寸",
+     "name": "视觉编码尺寸",
+     "type": "COMBO",
+     "widget": {
+      "name": "视觉编码尺寸"
+     },
+     "link": null
+    },
+    {
+     "label": "种子值",
+     "name": "种子值",
+     "type": "INT",
+     "widget": {
+      "name": "种子值"
+     },
+     "link": null
+    },
+    {
+     "label": "步数",
+     "name": "步数",
+     "type": "INT",
+     "widget": {
+      "name": "步数"
+     },
+     "link": null
+    },
+    {
+     "label": "采样器",
+     "name": "采样器",
+     "type": "COMBO",
+     "widget": {
+      "name": "采样器"
+     },
+     "link": null
+    },
+    {
+     "label": "调度器",
+     "name": "调度器",
+     "type": "COMBO",
+     "widget": {
+      "name": "调度器"
+     },
+     "link": null
+    },
+    {
+     "label": "颜色匹配",
+     "name": "颜色匹配",
+     "type": "COMBO",
+     "widget": {
+      "name": "颜色匹配"
+     },
+     "link": null
+    },
+    {
+     "label": "释放模型",
+     "name": "释放模型",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "释放模型"
+     },
+     "link": null
+    },
+    {
+     "label": "LoRA2",
+     "name": "LoRA2",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "LoRA2"
+     },
+     "link": null
+    },
+    {
+     "label": "LoRA2强度",
+     "name": "LoRA2强度",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "LoRA2强度"
+     },
+     "link": null
+    },
+    {
+     "label": "LoRA数量",
+     "name": "LoRA数量",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "LoRA数量"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "label": "图像",
+     "name": "图像",
+     "type": "IMAGE",
+     "links": [
+      31,
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Minimax H3 图像高清修复 分块",
+    "gh_h3_prompt_height": 93.79231342737182,
+    "widget_ue_connectable": {}
+   },
+   "widgets_values": [
+    "minimax_h3_image_pruned_int8_convrot.safetensors",
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "minimax_h3_image_vae_fp16.safetensors",
+    "minimax-H3-image-高清放大_GH.safetensors",
+    1,
+    "无",
+    1,
+    "保持构图与颜色不变，将图像高清还原为惊人的8K画质。",
+    3072,
+    3072,
+    "1280",
+    833914818116436,
+    "fixed",
+    6,
+    "lcm",
+    "simple",
+    "无",
+    false,
+    1
+   ],
+   "widgets_values_named": {
+    "模型": "minimax_h3_image_pruned_int8_convrot.safetensors",
+    "CLIP": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "VAE": "minimax_h3_image_vae_fp16.safetensors",
+    "LoRA": "minimax-H3-image-高清放大_GH.safetensors",
+    "LoRA强度": 1,
+    "LoRA2": "无",
+    "LoRA2强度": 1,
+    "提示词": "保持构图与颜色不变，将图像高清还原为惊人的8K画质。",
+    "输出长边": 3072,
+    "分块尺寸": 3072,
+    "视觉编码尺寸": "1280",
+    "种子值": 833914818116436,
+    "control_after_generate": "fixed",
+    "步数": 6,
+    "采样器": "lcm",
+    "调度器": "simple",
+    "颜色匹配": "无",
+    "释放模型": false,
+    "LoRA数量": 1
+   },
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 21,
+   "type": "MarkdownNote",
+   "pos": [
+    -344.26669650607533,
+    -450
+   ],
+   "size": [
+    560,
+    300
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## ⚙️ NPU(昇腾)适配说明\n\n本工作流核心是孤海工具箱的「Minimax H3 图像高清修复 分块」节点，内部用 ComfyUI 原生采样（CLIPLoader type=minimax + 原生注意力），不含 SageAttention / comfy-kitchen 等 N 卡专用核，可直接在昇腾跑。昇腾适配只改了一处：\n\n- **文本编码器从 `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` 换成 `qwen3vl_32b_minimax_h3_int8_convrot.safetensors`**：nvfp4 是 NVIDIA FP4 量化格式，靠英伟达特有的 FP4 Tensor Core，昇腾跑不了；int8_convrot 是同源（Comfy-Org/MiniMax-H3-Image）的 INT8 版本，昇腾可用（显存更大：26.5GB vs 15.3GB）。\n\n模型下载：`bash scripts/download_models.sh -l h3_image_upscale.txt`（默认约 49GB）。节点安装：`bash scripts/install_nodes.sh goohai`（含孤海工具箱）。详见同目录的《Minimax H3 图像高清修复 12K直出使用说明.md》。\n"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   19,
+   2,
+   0,
+   3,
+   1,
+   "IMAGE"
+  ],
+  [
+   30,
+   2,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   20,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   32,
+   20,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Group",
+   "bounding": [
+    -389.26669650607533,
+    194.1333109537761,
+    2460.0221625434,
+    1098.111111111112
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "links_added_by_ue": [],
+  "VHS_KeepIntermediate": true,
+  "xzgGroups": {},
+  "ue_links": [],
+  "VHS_MetadataImage": true,
+  "pixaromaGroups": [],
+  "0246.VERSION": [
+   0,
+   0,
+   4
+  ],
+  "VHS_latentpreviewrate": 0,
+  "frontendVersion": "1.59.4",
+  "VHS_latentpreview": false,
+  "ds": {
+   "scale": 0.5989500000000008,
+   "offset": [
+    787.4042895565658,
+    140.02682508023847
+   ]
+  },
+  "KKvideo_latentpreview": false,
+  "KKvideo_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

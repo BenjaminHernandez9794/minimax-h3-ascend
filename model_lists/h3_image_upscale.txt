@@ -1,0 +1,34 @@
+# MiniMax-H3 图像高清修复 / 12K 分块放大工作流（孤海 Goohaitools「Minimax H3 图像高清修复 分块」节点）
+# 对应工作流: workflows/Minimax H3 图像高清修复 12K直出_昇腾适配.json
+#
+# 用法:
+#   bash scripts/download_models.sh -l h3_image_upscale.txt --dry-run     # 先看清单与大小
+#   bash scripts/download_models.sh -l h3_image_upscale.txt               # 默认约 48.6GB（可直接跑，不带放大 LoRA）
+#
+# 标签:
+#   (无标签)  必需：H3 Image 主模型 INT8 + qwen3vl-32B 文本编码器 INT8 + H3 Image VAE   约 48.6GB
+#   bf16      H3 Image 主模型 bf16（更高画质、吃显存，约 40GB，替代 int8 主模型）
+#   w4a8      H3 Image 主模型 w4a8（更省显存，约 12.5GB，替代 int8 主模型）
+#
+# 说明:
+# - 文本编码器用 INT8（qwen3vl_32b_minimax_h3_int8_convrot，26.5GB），不要用工作流原本的
+#   qwen3vl_32b_minimax_h3_nvfp4_awq：nvfp4 是 NVIDIA FP4 量化，靠英伟达 FP4 Tensor Core，昇腾跑不了。
+# - 放大 LoRA `minimax-H3-image-高清放大_GH.safetensors` 是作者孤海自带文件（_GH），未在 HF/Civitai 公开，
+#   需从作者渠道获取（B站「孤海FOTO」/ 微信 goohai666）。放进 models/loras/ 后在节点里选它。
+#   没有它也能跑：节点 LoRA 选「无」即可，由 H3 Image 主模型本身做高清修复；
+#   公开的替代放大 LoRA 可用 Civitai「Minimax H3 Image Upscaler」(JonXL) 的 h3_upscale_1920.safetensors（约 0.58GB，需 CIVITAI_TOKEN）。
+
+#@default
+
+# ---- 必需（工作流默认启用的一组）----
+Comfy-Org/MiniMax-H3-Image:diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors   diffusion_models
+Comfy-Org/MiniMax-H3:text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors             text_encoders
+Comfy-Org/MiniMax-H3-Image:vae/minimax_h3_image_vae_fp16.safetensors                           vae
+
+# ---- 可选：主模型的其它精度（替代上面的 int8 主模型，二选一）----
+Comfy-Org/MiniMax-H3-Image:diffusion_models/minimax_h3_image_pruned_bf16.safetensors           diffusion_models   bf16
+Comfy-Org/MiniMax-H3-Image:diffusion_models/minimax_h3_image_pruned_w4a8.safetensors           diffusion_models   w4a8
+
+# ---- 可选：公开替代放大 LoRA（JonXL，Civitai，需 CIVITAI_TOKEN）----
+# 孤海自带的 minimax-H3-image-高清放大_GH.safetensors 无公开镜像，这是可替代的公开放大 LoRA。
+civitai:2924512@3194393   loras/h3_upscale_1920.safetensors   upscale_lora
