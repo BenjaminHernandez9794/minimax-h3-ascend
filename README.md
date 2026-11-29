@@ -155,6 +155,12 @@ bash scripts/install_nodes.sh --list    # 可选名称与别名
 
 **MOSS-Image 三个昇腾适配工作流**（`workflows/MOSS-Image_Spectrum加速流_昇腾适配.json`、`MOSS-Image_动漫转真实流_昇腾适配.json`、`MOSS-Image_边界框控制生图流_昇腾适配.json`）：节点 `bash scripts/install_nodes.sh moss`（已含 `spectrummoss` Spectrum 加速、`essentials` 锐化、`layerstyle` 色阶），模型 `bash scripts/download_models.sh -l moss_image.txt --with paxsinica,anime2real`（Civitai 需 `CIVITAI_TOKEN`）。改动：`Model Attention Backend` 从 `comfy kitchen attention`（INT8 注意力，仅 N/A 卡）改为 `pytorch attention`；模型路径的 Windows 反斜杠改成 `/`，不用重选；边界框流里 TE_MAN 的版式节点（只发布 Windows `.pyd`，Linux 加载不了）换成官方原生 `Create Bounding Boxes` + `MOSS-Image Layout Prompt`，画布里预填了原版式，LLM 自动排版这一步没有了，框需手画。
 
+**Qwen-Image 2.1 两个扩展工作流昇腾适配**（`workflows/Qwen-Image-2.1_图像编辑+生图流_昇腾适配.json`、`Qwen-Image-2.1_自定义skill+姿态+放大_昇腾适配.json`）：
+
+- 图像编辑+生图流：删除 `TESpeedQwenImage21`（tl2012tl，Windows `.pyd`，kitchen_int8 仅 N/A 卡）与 TE_MAN 提示词增强节点，模型直连 `QwenImage21Cache`→`KSampler`，路径反斜杠改 `/`。节点 `bash scripts/install_nodes.sh qwen21`。
+- 自定义skill+姿态图+放大：保留纯 Python 的 `comfyUI-llama-TE`（Skill加载器 + 本地 GGUF 多模态反推），`TE_text_display`→内置 `Preview as Text`，删掉 Windows-only 的 `TE-Speed-VOSR2`（放大改用 SeedVR2），姿态图 `DWPreprocessor` 走 controlnet_aux。节点 `bash scripts/install_nodes.sh qwen21ext`，再 `bash scripts/install_llama_cpp.sh` 编 llama-cpp-python（CPU，GGUF 反推走 CPU 不走 NPU）。
+- 两个工作流用到的提示词 Skill（文生图 / 图像编辑 / 角色设定卡）在 `prompts/qwen_image_2.1/`，`qwen21ext` 安装时会自动复制进 `comfyUI-llama-TE/skills/`。
+
 **MiniMax-H3 Remix 人物替换长视频**（FeiHou Easy H3 一键工作流）：别名 `h3remix` 一次装好 `feihou`（FX-FeiHou/ComfyUI-FeiHou-Easy-H3）、`feihoutools`（工具箱，VideoCombineV2 等）和 `kjnodes`（kijai，GetNode/SetNode）。单独装：`bash scripts/install_nodes.sh h3remix`。昇腾适配工作流 `workflows/MiniMax-H3-Remix_人物替换长视频_昇腾适配.json` 已移除整条「MiniMax H3 Attentions」子图（SageAttention / BlockSparse / comfy-kitchen INT8 注意力都是 CUDA 专用，昇腾上不可用或自动回退），模型直通走原生注意力。模型用 `*_int8_convrot.safetensors`。注意：第二段增强 `FeiHouEasyH3SampleEnhancer2nd` 用的 3D latent upscaler 依赖 `comfy_kitchen` 核，昇腾若报错先把该节点旁路；`install_nodes.sh` 只装 requirements、不跑 FeiHou 的 `install.py`（其 GGUF 选择在昇腾上用不到）。 模型用 `bash scripts/download_models.sh -l h3_remix.txt`（默认约 57.9GB：H3 主模型/文本编码器/VAE 同 `ascend.txt` 来源 + Viggle Remake 替换 LoRA + 换脸用的 `face_yolov8m` 和 insightface `buffalo_l`；第二段 3D 放大模型要用再 `--with enhancer`，提示词本地 GGUF 需自备或填 API）。
 
 **NPU 监控**：四个别名（`qwen21`、`qwen21-full`、`moss`、`moss-full`）都包含 `npumon`（ComfyuUI_npu_monitor），界面上出现可拖动的悬浮栏，实时显示 NPU 显存、AI Core 占用、温度、功耗和系统 RAM；还有一个 `NPU Monitor (Stats)` 节点（`utils/NPU Monitor`）可在某步执行后记录占用。数据来自 `npu-smi info`，不在 PATH 时设 `NPU_SMI_PATH`；依赖仅 psutil。单独装：`bash scripts/install_nodes.sh npumon`。
@@ -302,7 +308,7 @@ git clone https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git
 │   └── ...
 ├── nodes/                      # 随仓库分发的自定义节点（Goohai-ImageLibrary-Comfyui）
 ├── model_lists/                # 模型下载清单（ascend.txt / nvidia.txt，格式见其 README）
-├── workflows/                  # 18 个工作流 JSON
+├── workflows/                  # 20 个工作流 JSON
 ├── assets/                     # 昇腾适配补丁 + 验证版节点 + 演示图
 ├── docs/
 │   ├── 出片操作手册.md
