@@ -19,9 +19,11 @@
 #   别名: qwen21      = goohai,goohaipe,rgthree,layerstyle,t8,encpng,fisherpose,npumon （Qwen-Image 2.1 整合工作流 + 提示词增强 + 加密保存 + 姿势）
 #         qwen21-full = qwen21 + easyuse,comfyroll,t8cache,derfuu,ghil,gguf （连旁路分组里的节点、换装/发型/姿势/捏人工作流一起装）
 #         h3remix     = feihou,feihoutools,kjnodes       （MiniMax-H3 Remix 人物替换长视频工作流 workflows/MiniMax-H3-Remix_人物替换长视频_昇腾适配.json；模型: download_models.sh -l h3_remix.txt）
-#         moss        = rgthree,easyuse,npumon          （MOSS-Image 整合工作流必需的；
-#                       另需 ResolutionSelector 节点，整合包来源待确认，需手动装；
-#                       SeedVR2 超分 / TE-Speed-MOSS 均为旁路可选，TE-Speed-MOSS 仅 Windows 不装）
+#         moss        = rgthree,easyuse,npumon,spectrummoss,essentials,layerstyle
+#                       （MOSS-Image 整合 / Spectrum 加速 / 动漫转真实 / 边界框工作流；ResolutionSelector 是 ComfyUI 内置节点；
+#                       SeedVR2 超分 / TE-Speed-MOSS 均为旁路可选，TE-Speed-MOSS、TE_MAN 只有 Windows .pyd，不装）
+#         spectrummoss = Rkkss/ComfyUI-Spectrum-MOSS（Spectrum MOSS-Image 加速，纯 PyTorch）
+#         essentials  = cubiq/ComfyUI_essentials（ImageSmartSharpen+ 等）
 #   也可直接写 https://github.com/<作者>/<仓库>
 #   --no-install-uv 没有 uv 时不自动安装、直接用 pip
 #   环境变量: COMFY_HOME（默认取 setup.sh 记下的目录，否则 /mnt/workspace/ComfyUI）、PIP_MIRROR、GH_PROXY、UV_AUTO_INSTALL、USE_UV
@@ -50,12 +52,14 @@ declare -A NODE_URL=(
     [feihou]=https://github.com/FX-FeiHou/ComfyUI-FeiHou-Easy-H3.git
     [feihoutools]=https://github.com/FX-FeiHou/ComfyUI-FeiHou-Toolbox.git
     [kjnodes]=https://github.com/kijai/ComfyUI-KJNodes.git
+    [spectrummoss]=https://github.com/Rkkss/ComfyUI-Spectrum-MOSS.git
+    [essentials]=https://github.com/cubiq/ComfyUI_essentials.git
 )
 declare -A NODE_ALIAS=(
     [qwen21]="goohai goohaipe rgthree layerstyle t8 encpng fisherpose npumon"
     [qwen21-full]="goohai goohaipe qwenpe rgthree layerstyle t8 encpng fisherpose npumon easyuse comfyroll t8cache derfuu ghil gguf"
-    [moss]="rgthree easyuse npumon"
-    [moss-full]="rgthree easyuse npumon seedvr2"
+    [moss]="rgthree easyuse npumon spectrummoss essentials layerstyle"
+    [moss-full]="rgthree easyuse npumon spectrummoss essentials layerstyle seedvr2"
     [h3remix]="feihou feihoutools kjnodes"
 )
 

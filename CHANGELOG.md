@@ -3,6 +3,10 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-11-29
+
+- MOSS-Image 三个工作流昇腾适配（Spectrum 加速流、动漫转真实流、边界框控制生图流）：新增 `workflows/MOSS-Image_*_昇腾适配.json`。`ModelAttentionBackend` 改 `pytorch attention`（comfy kitchen INT8 注意力仅 N/A 卡）；模型路径反斜杠改 `/`；边界框流把 TE_MAN 的 `TE_image_pro_moss_layout/_box`（Windows `.pyd`，Linux 无法加载）换成原生 `CreateBoundingBoxes` + `MOSSImageLayoutPrompt`，画布预填原版式（已用 ComfyUI v0.46.0 代码验证输出的版式 JSON）。`install_nodes.sh` 新增 `spectrummoss`（Rkkss/ComfyUI-Spectrum-MOSS）、`essentials`（cubiq/ComfyUI_essentials），`moss`/`moss-full` 别名加入二者及 `layerstyle`。`model_lists/moss_image.txt` 新增标签 `paxsinica`（Moss-PaxSinica V3 INT8）与 `anime2real`（漫转真 LoRA）；ResolutionSelector 确认为 ComfyUI 内置节点。
+
 ## 2026-11-27
 
 - 新增原生提示词优化路线（不用 GGUF / llama-cpp，跑在 NPU 上）：`install_nodes.sh` 新增 `qwenpe`（benjiyaya/ComfyUI-Qwen-Image-2.1-Prompt-Enhancer，QwenImage21_T2I/EditPromptRewrite），加入 `qwen21-full`；`model_lists/qwen_image_2.1_outfit.txt` 把孤海的 PE GGUF 换成官方 PE 文本编码器 int8_convrot（`pe` 标签，I2I 9.5GB；`pe_t2i` 可选）；新增 `workflows/qwen2.1_换装发型姿势捏人_npu_native_pe.json`：把工作流里的孤海提示词优化节点换成原生 CLIPLoader(type=qwen_image) + QwenImage21_EditPromptRewrite，接线不变。

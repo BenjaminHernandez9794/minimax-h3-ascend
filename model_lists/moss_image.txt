@@ -6,6 +6,7 @@
 #   bash scripts/download_models.sh -l moss_image.txt                      # 默认约 15.4GB（工作流默认启用的那一组）
 #   bash scripts/download_models.sh -l moss_image.txt --with seedvr2       # 加 SeedVR2 超分
 #   bash scripts/download_models.sh -l moss_image.txt --with turbo8,mix    # 加 8步蒸馏 LoRA + 风格混合模型
+#   bash scripts/download_models.sh -l moss_image.txt --with paxsinica,anime2real  # Spectrum 加速流 / 动漫转真实流（workflows/MOSS-Image_*_昇腾适配.json）
 #
 # 标签:
 #   (无标签)  必需：工作流默认启用（mode=0）的那一组——SFT INT8 主模型 + Qwen3.5-9B INT8 文本编码器 + flux2 小 VAE   约 15.4GB
@@ -25,7 +26,9 @@
 #   artius_te  Artius 配套 Qwen3.5-9B heretic v2 w4a8 文本编码器 + 专用 VAE（可选）            约 7.11GB
 #   imagine    MOSS-Imagine：电影感/多题材         euler/er_sde + simple  CFG 3  25-50 步 约 5.41GB
 #   miaomiao   喵喵后宫 MOSS（二次元，Base 系）   euler/er_sde + simple  CFG 3  25-50 步 约 5.41GB
-#   全部特调: --with mix,dirty,pornmaster,qizhen,artius,imagine,miaomiao   （约 39.6GB）
+#   paxsinica  Moss-PaxSinica V3 INT8（Spectrum 加速流 / 动漫转真实流的主模型）   er_sde + simple  CFG 2.5  25 步  约 5.29GB
+#   anime2real 漫转真 LoRA（oreolove「moss_Anime to Real LoRA」，动漫转真实流用，按文件名推断）     约 0.28GB
+#   全部特调: --with mix,dirty,pornmaster,qizhen,artius,imagine,miaomiao,paxsinica   （约 44.9GB）
 #
 # Civitai 下载需要 API Key（civitai.com → 用户设置 → API Keys）:
 #   export CIVITAI_TOKEN=xxxx
@@ -37,8 +40,7 @@
 # 工作流还需要这些自定义节点（不在本清单内）:
 #   【必需】rgthree-comfy（Label / Fast Groups Bypasser / Seed / Image Comparer）
 #   【必需】ComfyUI-Easy-Use（yolain，easy showAnything / easy cleanGpuUsed）
-#   【必需·待确认源】ResolutionSelector —— 默认启用的分辨率选择节点，同名节点多个包都有，
-#          需按整合包确认具体来源（候选：bradsec/ComfyUI_ResolutionSelectorPlus 等）。
+#   ResolutionSelector 是 ComfyUI 内置节点（comfy_extras/nodes_resolution.py），不用另装。
 #   【可选·默认旁路】
 #     - TE-Speed-MOSS（tl2012tl/TE-Speed-MOSS）：TESpeedMoss 加速节点。**仅 Windows x64 + Python 3.13，
 #       以编译好的 nodes.pyd 发布，在昇腾/aarch64 Linux 上无法加载**；好在工作流里默认旁路，不用它即可正常出图。
@@ -77,6 +79,8 @@ civitai:3416029@3313824   text_encoders/qwen3.5_9b_heretic_v2_w4a8.safetensors  
 civitai:3416029@3311372   vae/moss_image_vae.safetensors                                                           artius_te
 civitai:3417204@3312827   diffusion_models/Moss_image/Moss-mossImagine_int8_convrot.safetensors                  imagine
 civitai:3422319@3316568   diffusion_models/Moss_image/Moss-动漫miaomiaoHaremMOSS_baseV10_int8.safetensors         miaomiao
+civitai:3478139@3383846   diffusion_models/Moss_image/Moss-PaxSinica_V3_int8_convrot-25步★★★★.safetensors       paxsinica
+civitai:3459363@3361046   loras/Moss_image/Moss-漫转真real2anime.safetensors                                      anime2real
 
 # ---- SeedVR2 超分（放大组）----
 Comfy-Org/SeedVR2:diffusion_models/seedvr2_7b_int8_convrot.safetensors   diffusion_models   seedvr2
