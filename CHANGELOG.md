@@ -6,6 +6,7 @@
 ## 2026-11-29
 
 - MOSS-Image 三个工作流昇腾适配（Spectrum 加速流、动漫转真实流、边界框控制生图流）：新增 `workflows/MOSS-Image_*_昇腾适配.json`。`ModelAttentionBackend` 改 `pytorch attention`（comfy kitchen INT8 注意力仅 N/A 卡）；模型路径反斜杠改 `/`；边界框流把 TE_MAN 的 `TE_image_pro_moss_layout/_box`（Windows `.pyd`，Linux 无法加载）换成原生 `CreateBoundingBoxes` + `MOSSImageLayoutPrompt`，画布预填原版式（已用 ComfyUI v0.46.0 代码验证输出的版式 JSON）。`install_nodes.sh` 新增 `spectrummoss`（Rkkss/ComfyUI-Spectrum-MOSS）、`essentials`（cubiq/ComfyUI_essentials），`moss`/`moss-full` 别名加入二者及 `layerstyle`。`model_lists/moss_image.txt` 新增标签 `paxsinica`（Moss-PaxSinica V3 INT8）与 `anime2real`（漫转真 LoRA）；ResolutionSelector 确认为 ComfyUI 内置节点。
+- Qwen-Image 2.1 两个扩展工作流昇腾适配：`workflows/Qwen-Image-2.1_图像编辑+生图流_昇腾适配.json`、`Qwen-Image-2.1_自定义skill+姿态+放大_昇腾适配.json`。改动：删 `TESpeedQwenImage21` / `TE-Speed-VOSR2`（tl2012tl Windows `.pyd`），模型直连 `QwenImage21Cache`→`KSampler`；`TE_text_display`(TE_MAN) → 内置 `PreviewAny`；保留纯 Python 的 `comfyUI-llama-TE`（Skill 驱动本地 GGUF 反推）与 `DWPreprocessor`(controlnet_aux)；放大改用 SeedVR2；路径反斜杠改 `/`。`install_nodes.sh` 新增 `llamate`(comfyUI-llama-TE)、`cnaux`(comfyui_controlnet_aux) 与别名 `qwen21ext`，安装 llamate 时自动把 `prompts/qwen_image_2.1/*.md` 复制进节点 `skills/`，并提示跑 `install_llama_cpp.sh`。新增目录 `prompts/qwen_image_2.1/`（文生图 / 图像编辑 / 角色设定卡 Skill 三个 md）。未在 910B 实跑。
 
 ## 2026-11-27
 

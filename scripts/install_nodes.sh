@@ -22,8 +22,12 @@
 #         moss        = rgthree,easyuse,npumon,spectrummoss,essentials,layerstyle
 #                       （MOSS-Image 整合 / Spectrum 加速 / 动漫转真实 / 边界框工作流；ResolutionSelector 是 ComfyUI 内置节点；
 #                       SeedVR2 超分 / TE-Speed-MOSS 均为旁路可选，TE-Speed-MOSS、TE_MAN 只有 Windows .pyd，不装）
+#         qwen21ext   = rgthree,easyuse,llamate,cnaux,npumon （千问2.1 自定义skill+姿态图 工作流；llamate 需配合 scripts/install_llama_cpp.sh；
+#                       workflows/Qwen-Image-2.1_自定义skill+姿态+放大_昇腾适配.json。放大用 SeedVR2 替代 VOSR2）
 #         spectrummoss = Rkkss/ComfyUI-Spectrum-MOSS（Spectrum MOSS-Image 加速，纯 PyTorch）
 #         essentials  = cubiq/ComfyUI_essentials（ImageSmartSharpen+ 等）
+#         llamate     = comfyUI-llama-TE（tl2012tl，纯 Python，本地 GGUF 多模态反推/Skill 提示词；依赖 llama-cpp-python）
+#         cnaux       = comfyui_controlnet_aux（DWPreprocessor 等姿态/控制图预处理）
 #   也可直接写 https://github.com/<作者>/<仓库>
 #   --no-install-uv 没有 uv 时不自动安装、直接用 pip
 #   环境变量: COMFY_HOME（默认取 setup.sh 记下的目录，否则 /mnt/workspace/ComfyUI）、PIP_MIRROR、GH_PROXY、UV_AUTO_INSTALL、USE_UV
@@ -54,6 +58,8 @@ declare -A NODE_URL=(
     [kjnodes]=https://github.com/kijai/ComfyUI-KJNodes.git
     [spectrummoss]=https://github.com/Rkkss/ComfyUI-Spectrum-MOSS.git
     [essentials]=https://github.com/cubiq/ComfyUI_essentials.git
+    [llamate]=https://github.com/tl2012tl/comfyUI-llama-TE.git
+    [cnaux]=https://github.com/Fannovel16/comfyui_controlnet_aux.git
 )
 declare -A NODE_ALIAS=(
     [qwen21]="goohai goohaipe rgthree layerstyle t8 encpng fisherpose npumon"
@@ -61,6 +67,7 @@ declare -A NODE_ALIAS=(
     [moss]="rgthree easyuse npumon spectrummoss essentials layerstyle"
     [moss-full]="rgthree easyuse npumon spectrummoss essentials layerstyle seedvr2"
     [h3remix]="feihou feihoutools kjnodes"
+    [qwen21ext]="rgthree easyuse llamate cnaux npumon"
 )
 
 ITEMS=()
@@ -70,7 +77,7 @@ while [ $# -gt 0 ]; do
         --gh-proxy=*) GH_PROXY="${1#*=}"; shift ;;
         --list)
             for k in goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes; do printf '  %-11s %s\n' "$k" "${NODE_URL[$k]}"; done
-            for k in qwen21 qwen21-full moss moss-full h3remix; do printf '  %-11s = %s\n' "$k" "${NODE_ALIAS[$k]}"; done
+            for k in qwen21 qwen21-full qwen21ext moss moss-full h3remix; do printf '  %-11s = %s\n' "$k" "${NODE_ALIAS[$k]}"; done
             exit 0 ;;
         --no-install-uv) UV_AUTO_INSTALL=0; shift ;;
         --install-uv)    UV_AUTO_INSTALL=1; shift ;;
@@ -205,6 +212,22 @@ if [ -d "$CR_FONTS" ] && [ "$(uname -s)" = Linux ] && [ ! -d "$SYS_FONTS" ]; the
     else
         echo "提示: 缺少 $SYS_FONTS 且无权限创建，CR Select Font 节点会报错（其它节点不受影响）。可执行:"
         echo "      sudo mkdir -p $SYS_FONTS && sudo ln -sf $CR_FONTS/*.ttf $SYS_FONTS/"
+    fi
+fi
+
+
+# comfyUI-llama-TE：把仓库里的提示词 Skill 复制进节点的 skills/ 目录（Skill加载器从那里读），并提示编译 llama-cpp-python
+LLAMATE_DIR="$NODES_DIR/comfyUI-llama-TE"
+if [ -d "$LLAMATE_DIR" ]; then
+    SKILL_SRC="$REPO_DIR/prompts/qwen_image_2.1"
+    if [ -d "$SKILL_SRC" ]; then
+        mkdir -p "$LLAMATE_DIR/skills"
+        cp -f "$SKILL_SRC"/*.md "$LLAMATE_DIR/skills/" 2>/dev/null && \
+            echo "已把 prompts/qwen_image_2.1/*.md 复制到 comfyUI-llama-TE/skills/（Skill加载器可选）"
+    fi
+    if ! python3 -c "import llama_cpp" 2>/dev/null; then
+        echo "提示: comfyUI-llama-TE 需要 llama-cpp-python（昇腾 aarch64 无官方 wheel）。请执行:"
+        echo "      PYTHON=<ComfyUI的python> bash scripts/install_llama_cpp.sh"
     fi
 fi
 
