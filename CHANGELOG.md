@@ -3,6 +3,12 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-11-30（H3 视频 VAE 网格残影修复）
+
+- 对齐社区补丁 [congcong0910/ComfyUI-v046-Ascend-Patch](https://gitcode.com/congcong0910/ComfyUI-v046-Ascend-Patch) 的 **H3 视频 VAE 右半屏/尾段 16px 网格残影** 修复（其 1.1 项）：`comfy/ldm/minimax/vae.py` 的 `tiled_decode` 改为**每个空间 tile 单独解码**（原来按显存批量拼 tile，昇腾上批量会选到不同 decoder kernel，产生 16px 周期网格），并用参考实现的 row-tail 交叉淡化合成（`row_tails`）替换 canvas-strip 合成。离线补丁 `assets/patches/comfyui-4fcb6625.patch` 同步重生成，已在干净 v0.46.4 worktree `git apply --check` 通过。
+- 对齐核对：该社区补丁其余五项（1.2 多参考图阶段级显存释放、1.3 Turbo v4 LoRA clone 注入、1.4 Ascend INT8 线性层、1.5 RMSNorm 冲突、1.6 ConvRot fast path）本仓库 `ascend-npu-v0.46.4` 分支**已在 core 内实现且更完整**，无需再移植。其 Turbo v4 节点（ComfyUI-MiniMax-H3-Turbo-046，含 5.5MB 权重）为可选节点，未纳入。
+- 仍为 CPU 侧校验，910B/950 真机未实测。
+
 ## 2026-11-30（ComfyUI v0.46.4）
 
 - `setup.sh` 的 `latest` 档升级到 **ComfyUI v0.46.4**（`4fcb6625`，v0.46.0 之后 31 个提交，均为 Partner Nodes 与 workflow-templates 版本更新，不触及昇腾补丁所改文件），默认切到 fork 分支 `ascend-npu-v0.46.4`；离线补丁 `assets/patches/comfyui-4fcb6625.patch`。
