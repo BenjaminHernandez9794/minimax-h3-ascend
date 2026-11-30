@@ -52,13 +52,20 @@ COMFY_HOME="$(cd "$(dirname "$COMFY_HOME")" && pwd)/$(basename "$COMFY_HOME")"
 echo "$COMFY_HOME" > "$REPO_DIR/.comfy_home"
 echo "ComfyUI 目录: $COMFY_HOME"
 # COMFY_PROFILE 选择 ComfyUI 版本与对应补丁:
-#   latest (默认): ComfyUI v0.46.0 (a277b5bf, 2026-11) + 重新 rebase 的补丁（分支 ascend-npu-v0.46.0）
-#   v0.45.5      : ComfyUI v0.45.5 (03d670be) + 补丁（分支 ascend-npu-v0.45.5，上一版 latest，留作回退）
+#   latest (默认): ComfyUI v0.46.4 (4fcb6625, 2026-11) + 重新 rebase 的补丁（分支 ascend-npu-v0.46.4）
+#   v0.46.0      : ComfyUI v0.46.0 (a277b5bf) + 补丁（分支 ascend-npu-v0.46.0，上一版 latest，留作回退）
+#   v0.45.5      : ComfyUI v0.45.5 (03d670be) + 补丁（分支 ascend-npu-v0.45.5）
 #   v0.44        : ComfyUI 61e524bd (v0.44.0 之后 37 个提交) + 补丁（分支 ascend-npu-v0.44，910B 已跑通）
 #   legacy       : ComfyUI bd34f338 (v0.32.0, 2026-08) + 原始 Ascend-SACT 补丁 (910B 已实测)
 COMFY_PROFILE="${COMFY_PROFILE:-latest}"
 case "$COMFY_PROFILE" in
     latest)
+        COMFY_COMMIT="4fcb66254e833ef1f22a81f8bcdd033b57579618"
+        DEFAULT_BRANCH="ascend-npu-v0.46.4"
+        PATCH_FILE="$REPO_DIR/assets/patches/comfyui-4fcb6625.patch"
+        ;;
+    v0.46.0|v0460)
+        COMFY_PROFILE=v0.46.0
         COMFY_COMMIT="a277b5bf213e8a44fa34817b7770b54f86ef4cea"
         DEFAULT_BRANCH="ascend-npu-v0.46.0"
         PATCH_FILE="$REPO_DIR/assets/patches/comfyui-a277b5bf.patch"
@@ -80,11 +87,11 @@ case "$COMFY_PROFILE" in
         DEFAULT_BRANCH="ascend-npu-v0.32"
         PATCH_FILE="$REPO_DIR/assets/patches/comfyui-bd34f338.patch"
         ;;
-    *) echo "!! 未知 COMFY_PROFILE=$COMFY_PROFILE (可选 latest / v0.45.5 / v0.44 / legacy)"; exit 1 ;;
+    *) echo "!! 未知 COMFY_PROFILE=$COMFY_PROFILE (可选 latest / v0.46.0 / v0.45.5 / v0.44 / legacy)"; exit 1 ;;
 esac
-# ComfyUI 源码仓库：默认本项目维护的 fork（含昇腾补丁分支 ascend-npu-v0.46.0 等），可用 COMFY_REPO 覆盖
+# ComfyUI 源码仓库：默认本项目维护的 fork（含昇腾补丁分支 ascend-npu-v0.46.4 等），可用 COMFY_REPO 覆盖
 COMFY_REPO="${COMFY_REPO:-https://github.com/BenjaminHernandez9794/ComfyUI-npu.git}"
-# 适配 NPU 的分支（已包含昇腾补丁）。latest → ascend-npu-v0.46.0，v0.45.5 → ascend-npu-v0.45.5，v0.44 → ascend-npu-v0.44，legacy → ascend-npu-v0.32；可用 COMFY_BRANCH 覆盖。
+# 适配 NPU 的分支（已包含昇腾补丁）。latest → ascend-npu-v0.46.4，v0.46.0 → ascend-npu-v0.46.0，v0.45.5 → ascend-npu-v0.45.5，v0.44 → ascend-npu-v0.44，legacy → ascend-npu-v0.32；可用 COMFY_BRANCH 覆盖。
 # 若仓库里没有该分支（例如 COMFY_REPO 指向官方），自动退回「固定 commit + 打补丁」；也可用 COMFY_USE_PATCH=1 强制走补丁。
 COMFY_BRANCH="${COMFY_BRANCH:-$DEFAULT_BRANCH}"
 COMFY_USE_PATCH="${COMFY_USE_PATCH:-0}"
