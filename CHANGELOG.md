@@ -3,6 +3,14 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-11-30（ComfyUI v0.46.4）
+
+- `setup.sh` 的 `latest` 档升级到 **ComfyUI v0.46.4**（`4fcb6625`，v0.46.0 之后 31 个提交，均为 Partner Nodes 与 workflow-templates 版本更新，不触及昇腾补丁所改文件），默认切到 fork 分支 `ascend-npu-v0.46.4`；离线补丁 `assets/patches/comfyui-4fcb6625.patch`。
+- 昇腾补丁（`d9cdb0fa` Ascend NPU support + `41f55565` RMSNorm/SQLite 修复）从 v0.46.0 原样 cherry-pick 到 v0.46.4，无冲突；已在干净的 v0.46.4 worktree 上 `git apply --check` 通过、Python 语法校验通过。
+- 新增 `--profile v0.46.0`（上一版 latest，`a277b5bf` + `comfyui-a277b5bf.patch`，分支 `ascend-npu-v0.46.0`）作为回退；`v0.45.5`、`v0.44`、`legacy` 不变。
+- CI `patch-check` 的 pinned 目标改为 v0.46.4 与新补丁。
+- 仍为 CPU 单测通过，910B 未实测。
+
 ## 2026-11-29
 
 - MOSS-Image 三个工作流昇腾适配（Spectrum 加速流、动漫转真实流、边界框控制生图流）：新增 `workflows/MOSS-Image_*_昇腾适配.json`。`ModelAttentionBackend` 改 `pytorch attention`（comfy kitchen INT8 注意力仅 N/A 卡）；模型路径反斜杠改 `/`；边界框流把 TE_MAN 的 `TE_image_pro_moss_layout/_box`（Windows `.pyd`，Linux 无法加载）换成原生 `CreateBoundingBoxes` + `MOSSImageLayoutPrompt`，画布预填原版式（已用 ComfyUI v0.46.0 代码验证输出的版式 JSON）。`install_nodes.sh` 新增 `spectrummoss`（Rkkss/ComfyUI-Spectrum-MOSS）、`essentials`（cubiq/ComfyUI_essentials），`moss`/`moss-full` 别名加入二者及 `layerstyle`。`model_lists/moss_image.txt` 新增标签 `paxsinica`（Moss-PaxSinica V3 INT8）与 `anime2real`（漫转真 LoRA）；ResolutionSelector 确认为 ComfyUI 内置节点。
