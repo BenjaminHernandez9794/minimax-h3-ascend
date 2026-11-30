@@ -3,6 +3,10 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-11-30（N 卡部署脚本 setup_nvidia.sh 对齐 setup.sh）
+
+- 把 `setup.sh` 的通用能力同步进 `scripts/setup_nvidia.sh`（去掉所有昇腾/NPU 相关）：`--comfy-home`（记到 `.comfy_home`，其它脚本沿用）、`--gh-proxy`（GitHub 代理，失败自动回退直连）、`--nodes`（调 `install_nodes.sh`）、`--no-install-uv`/`USE_UV`（uv 加速，经 `scripts/pip_fast.sh`，失败回退 pip）、`-h`。torch 走 CUDA 通道（`--cuda cu124`，默认 cu124，50 系 Blackwell 用 cu128），已装则不重装；依赖安装沿用 setup.sh 的 pip 约束锁版本、模板元包 `--no-deps`+补 core/json、坏 torchaudio 卸载、pip<20.3 自动升级等逻辑。保留原有「锁定 commit 克隆原生 ComfyUI + 官方 Turbo 节点 + 装工作流 + `download_models_nvidia.sh`」路线，不打补丁。未在 N 卡真机实测。
+
 ## 2026-11-30（H3 视频 VAE 网格残影修复）
 
 - 对齐社区补丁 [congcong0910/ComfyUI-v046-Ascend-Patch](https://gitcode.com/congcong0910/ComfyUI-v046-Ascend-Patch) 的 **H3 视频 VAE 右半屏/尾段 16px 网格残影** 修复（其 1.1 项）：`comfy/ldm/minimax/vae.py` 的 `tiled_decode` 改为**每个空间 tile 单独解码**（原来按显存批量拼 tile，昇腾上批量会选到不同 decoder kernel，产生 16px 周期网格），并用参考实现的 row-tail 交叉淡化合成（`row_tails`）替换 canvas-strip 合成。离线补丁 `assets/patches/comfyui-4fcb6625.patch` 同步重生成，已在干净 v0.46.4 worktree `git apply --check` 通过。
