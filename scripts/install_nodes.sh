@@ -216,6 +216,28 @@ if [ -d "$CR_FONTS" ] && [ "$(uname -s)" = Linux ] && [ ! -d "$SYS_FONTS" ]; the
 fi
 
 
+# ComfyUI-FeiHou-Easy-H3：nodes.py 顶部硬 import torchaudio（仅用于音频重采样 torchaudio.functional.resample），
+# 缺了整个节点加载失败（ModuleNotFoundError: No module named 'torchaudio'）。节点 requirements.txt 没列它，
+# 上面装依赖时又统一过滤掉 torch* 系列，所以这里按已装 torch 的版本补一个「能真正 import」的 torchaudio。
+FEIHOU_DIR="$NODES_DIR/ComfyUI-FeiHou-Easy-H3"
+if [ -d "$FEIHOU_DIR" ] && ! python3 -c "import torchaudio" >/dev/null 2>&1; then
+    TORCH_VER=$(python3 -c "import torch; print(torch.__version__.split('+')[0])" 2>/dev/null || true)
+    if [ -n "$TORCH_VER" ]; then
+        echo "提示: FeiHou-Easy-H3 需要 torchaudio（当前缺失），安装 torchaudio==${TORCH_VER} 以匹配 torch ${TORCH_VER}"
+        "${PIP[@]}" "torchaudio==${TORCH_VER}" >/dev/null 2>&1 \
+            || python3 -m pip install --timeout 60 --retries 2 --index-url https://download.pytorch.org/whl/cpu "torchaudio==${TORCH_VER}" >/dev/null 2>&1 || true
+        if python3 -c "import torchaudio" >/dev/null 2>&1; then
+            echo "  torchaudio 已安装且可正常 import"
+        else
+            # 装上却 import 崩（与 torch ABI 不匹配）：卸掉以免静默弄挂其它 import transformers 的节点，并给手动办法
+            python3 -m pip uninstall -y torchaudio >/dev/null 2>&1 || true
+            echo "  !! 没找到与 torch ${TORCH_VER} 匹配、可正常 import 的 torchaudio，FeiHou-Easy-H3 暂不可用。"
+            echo "     可手动尝试（需与 torch 同 ABI）: python3 -m pip install torchaudio==${TORCH_VER}"
+            FAILED+=("feihou(torchaudio)")
+        fi
+    fi
+fi
+
 # comfyUI-llama-TE：把仓库里的提示词 Skill 复制进节点的 skills/ 目录（Skill加载器从那里读），并提示编译 llama-cpp-python
 LLAMATE_DIR="$NODES_DIR/comfyUI-llama-TE"
 if [ -d "$LLAMATE_DIR" ]; then
