@@ -1509,7 +1509,7 @@
      "localized_name": "模型",
      "name": "model",
      "type": "MODEL",
-     "link": null
+     "link": 915
     },
     {
      "localized_name": "正面条件",
@@ -2393,7 +2393,8 @@
      "type": "IMAGE",
      "links": [
       801,
-      802
+      802,
+      831
      ]
     }
    ],
@@ -2775,7 +2776,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      817
+      817,
+      832
      ]
     }
    ],
@@ -2854,7 +2856,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      819
+      819,
+      833
      ]
     }
    ],
@@ -2933,7 +2936,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      822
+      822,
+      835
      ]
     }
    ],
@@ -3012,7 +3016,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      821
+      821,
+      834
      ]
     }
    ],
@@ -3091,7 +3096,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      825
+      825,
+      838
      ]
     }
    ],
@@ -3170,7 +3176,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      823
+      823,
+      837
      ]
     }
    ],
@@ -3249,7 +3256,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      824
+      824,
+      836
      ]
     }
    ],
@@ -3996,7 +4004,9 @@
      "localized_name": "模型",
      "name": "MODEL",
      "type": "MODEL",
-     "links": []
+     "links": [
+      921
+     ]
     }
    ],
    "properties": {
@@ -4126,6 +4136,792 @@
    ],
    "color": "#432",
    "bgcolor": "#653"
+  },
+  {
+   "id": 565,
+   "type": "TE_Qwen_Image_2_1_Prompt_Enhancer",
+   "pos": [
+    2226.3178863632147,
+    2617.3856523952422
+   ],
+   "size": [
+    529.3034286954825,
+    711.7383760546413
+   ],
+   "flags": {},
+   "order": 62,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "图片",
+     "name": "图片",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 831
+    },
+    {
+     "localized_name": "图片2",
+     "name": "图片2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 832
+    },
+    {
+     "localized_name": "图片3",
+     "name": "图片3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 833
+    },
+    {
+     "localized_name": "图片4",
+     "name": "图片4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 834
+    },
+    {
+     "localized_name": "图片5",
+     "name": "图片5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 835
+    },
+    {
+     "localized_name": "图片6",
+     "name": "图片6",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 836
+    },
+    {
+     "localized_name": "图片7",
+     "name": "图片7",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 837
+    },
+    {
+     "localized_name": "图片8",
+     "name": "图片8",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 838
+    },
+    {
+     "localized_name": "输入提示词",
+     "name": "输入提示词",
+     "type": "STRING",
+     "widget": {
+      "name": "输入提示词"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "任务模式",
+     "name": "任务模式",
+     "type": "COMBO",
+     "widget": {
+      "name": "任务模式"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "输出语言",
+     "name": "输出语言",
+     "type": "COMBO",
+     "widget": {
+      "name": "输出语言"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "增强方式",
+     "name": "增强方式",
+     "type": "COMBO",
+     "widget": {
+      "name": "增强方式"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "api_key",
+     "name": "api_key",
+     "type": "STRING",
+     "widget": {
+      "name": "api_key"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "api_base_url",
+     "name": "api_base_url",
+     "type": "STRING",
+     "widget": {
+      "name": "api_base_url"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "STRING",
+     "widget": {
+      "name": "model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "文生图PE模型",
+     "name": "文生图PE模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "文生图PE模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "图生图PE模型",
+     "name": "图生图PE模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "图生图PE模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "主模型",
+     "name": "主模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "主模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mmproj",
+     "name": "mmproj",
+     "type": "COMBO",
+     "widget": {
+      "name": "mmproj"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "最大生成token",
+     "name": "最大生成token",
+     "type": "INT",
+     "widget": {
+      "name": "最大生成token"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "上下文长度",
+     "name": "上下文长度",
+     "type": "INT",
+     "widget": {
+      "name": "上下文长度"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "生成后自动卸载模型",
+     "name": "生成后自动卸载模型",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "生成后自动卸载模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "启用思考",
+     "name": "启用思考",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "启用思考"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "增强提示词",
+     "name": "增强提示词",
+     "type": "STRING",
+     "links": [
+      841
+     ]
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE_MAN",
+    "ver": "1431635e9620c362555ed56ae93178451d805d2f",
+    "Node name for S&R": "TE_Qwen_Image_2_1_Prompt_Enhancer"
+   },
+   "widgets_values": [
+    "让图一的人物穿上图二的衣服",
+    "图生图",
+    "中文",
+    "本地官方PE",
+    "",
+    "",
+    "",
+    "qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors",
+    "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+    "Q35-4B-G-UD\\Qwen3.5-4B-UD-Q4_K_XL.gguf",
+    "Q35-4B-G-UD\\mmproj-Qwen3.5-4B-BF16.gguf",
+    4096,
+    16384,
+    666,
+    "fixed",
+    true,
+    false
+   ],
+   "widgets_values_named": {
+    "输入提示词": "让图一的人物穿上图二的衣服",
+    "任务模式": "图生图",
+    "输出语言": "中文",
+    "增强方式": "本地官方PE",
+    "api_key": "",
+    "api_base_url": "",
+    "model": "",
+    "文生图PE模型": "qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors",
+    "图生图PE模型": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+    "主模型": "Q35-4B-G-UD\\Qwen3.5-4B-UD-Q4_K_XL.gguf",
+    "mmproj": "Q35-4B-G-UD\\mmproj-Qwen3.5-4B-BF16.gguf",
+    "最大生成token": 4096,
+    "上下文长度": 16384,
+    "seed": 666,
+    "control_after_generate": "fixed",
+    "生成后自动卸载模型": true,
+    "启用思考": false
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 569,
+   "type": "TE_text_display",
+   "pos": [
+    2784.2849121873232,
+    2618.829994447927
+   ],
+   "size": [
+    420,
+    709.335756687125
+   ],
+   "flags": {},
+   "order": 66,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "input_text",
+     "name": "input_text",
+     "shape": 7,
+     "type": "STRING",
+     "link": 841
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE_MAN",
+    "ver": "1431635e9620c362555ed56ae93178451d805d2f",
+    "Node name for S&R": "TE_text_display",
+    "te_text_display_saved_text": "在<image1>上，将人物当前穿着的黑白女仆装（黑色泡泡袖上衣、白色荷叶边领口与头饰、胸前黑色蝴蝶结缎带、白色荷叶边围裙、黑色短裙、白色蕾丝边长筒袜）替换为<image2>中人物穿着的红色古风弓手装束。从<image2>提取的服装包括：红色暗纹丝绸立领长袖上衣、黑色束腰马甲、红色金边斜襟下摆长裙摆、金色纹样装饰、红色护臂手套、红色高跟短靴、黑色护膝袜。将这套服装穿戴到<image1>人物的身体轮廓上：上衣领口对齐人物颈部，肩线对齐肩部，袖长覆盖手臂至手腕并衔接红色护臂手套，束腰位于人物自然腰线，裙摆下垂至大腿中部，黑色护膝袜和红色高跟短靴穿在人物双腿上。服装面料的褶皱和垂坠跟随<image1>人物当前的坐姿产生自然形变，布料高光与阴影方向匹配<image1>室内柔和暖色光照环境。保持<image1>中人物的面部特征、发型、白色蕾丝发饰、坐姿、腿部朝向、咖啡店背景（吧台、咖啡机、木凳、砖墙）及整体光照完全不变。"
+   },
+   "widgets_values": [
+    "在<image1>上，将人物当前穿着的黑白女仆装（黑色泡泡袖上衣、白色荷叶边领口与头饰、胸前黑色蝴蝶结缎带、白色荷叶边围裙、黑色短裙、白色蕾丝边长筒袜）替换为<image2>中人物穿着的红色古风弓手装束。从<image2>提取的服装包括：红色暗纹丝绸立领长袖上衣、黑色束腰马甲、红色金边斜襟下摆长裙摆、金色纹样装饰、红色护臂手套、红色高跟短靴、黑色护膝袜。将这套服装穿戴到<image1>人物的身体轮廓上：上衣领口对齐人物颈部，肩线对齐肩部，袖长覆盖手臂至手腕并衔接红色护臂手套，束腰位于人物自然腰线，裙摆下垂至大腿中部，黑色护膝袜和红色高跟短靴穿在人物双腿上。服装面料的褶皱和垂坠跟随<image1>人物当前的坐姿产生自然形变，布料高光与阴影方向匹配<image1>室内柔和暖色光照环境。保持<image1>中人物的面部特征、发型、白色蕾丝发饰、坐姿、腿部朝向、咖啡店背景（吧台、咖啡机、木凳、砖墙）及整体光照完全不变。"
+   ],
+   "widgets_values_named": {
+    "text": "在<image1>上，将人物当前穿着的黑白女仆装（黑色泡泡袖上衣、白色荷叶边领口与头饰、胸前黑色蝴蝶结缎带、白色荷叶边围裙、黑色短裙、白色蕾丝边长筒袜）替换为<image2>中人物穿着的红色古风弓手装束。从<image2>提取的服装包括：红色暗纹丝绸立领长袖上衣、黑色束腰马甲、红色金边斜襟下摆长裙摆、金色纹样装饰、红色护臂手套、红色高跟短靴、黑色护膝袜。将这套服装穿戴到<image1>人物的身体轮廓上：上衣领口对齐人物颈部，肩线对齐肩部，袖长覆盖手臂至手腕并衔接红色护臂手套，束腰位于人物自然腰线，裙摆下垂至大腿中部，黑色护膝袜和红色高跟短靴穿在人物双腿上。服装面料的褶皱和垂坠跟随<image1>人物当前的坐姿产生自然形变，布料高光与阴影方向匹配<image1>室内柔和暖色光照环境。保持<image1>中人物的面部特征、发型、白色蕾丝发饰、坐姿、腿部朝向、咖啡店背景（吧台、咖啡机、木凳、砖墙）及整体光照完全不变。"
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 582,
+   "type": "TE_text_display",
+   "pos": [
+    7014.9707158297815,
+    2612.716998111538
+   ],
+   "size": [
+    425.2232702153551,
+    695.1580747337675
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "input_text",
+     "name": "input_text",
+     "shape": 7,
+     "type": "STRING",
+     "link": 848
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE_MAN",
+    "ver": "1431635e9620c362555ed56ae93178451d805d2f",
+    "Node name for S&R": "TE_text_display",
+    "te_text_display_saved_text": "画面呈现为一幅七夕传统节日主题的中国风海报，整体采用横向长卷式构图，背景是深青灰色的夜空与璀璨星空。画面上方悬挂一轮巨大的满月，呈暖白色与淡金色，表面有细腻的云纹肌理和发光晕圈；月亮右侧及周围散布着大小不一的星辰，包括多处十字星芒点缀。画面中段横跨一座巨大的鹊桥，由无数黑色、灰褐色和棕色的喜鹊紧密排列搭成，鸟身相互交错形成拱形桥面，桥梁从左侧山坡延伸至右侧山坡，成为牛郎织女相会的核心通道。桥上站立着两位古装人物：左侧为牛郎，一位年轻成年男性，肤色较浅，黑发束起并戴冠饰，身着深青色长袍，衣摆飘逸，正面向右侧女子，姿态专注；右侧为织女，一位年轻成年女性，身材纤细，黑发高盘并装饰繁复发簪与流苏，身着粉紫色与淡粉色汉服，袖口宽大，裙摆拖曳在桥边，侧身面向男子，二人隔桥相望，神情温柔静默。远景中可见朦胧的山峦、云雾和古代楼阁剪影，营造出仙境般的中秋夜氛围。整张图色彩以冷色调为主，搭配暖月、鹊群和服饰亮色形成对比，光影柔和，细节丰富，具有浓厚的国风浪漫意境。"
+   },
+   "widgets_values": [
+    "画面呈现为一幅七夕传统节日主题的中国风海报，整体采用横向长卷式构图，背景是深青灰色的夜空与璀璨星空。画面上方悬挂一轮巨大的满月，呈暖白色与淡金色，表面有细腻的云纹肌理和发光晕圈；月亮右侧及周围散布着大小不一的星辰，包括多处十字星芒点缀。画面中段横跨一座巨大的鹊桥，由无数黑色、灰褐色和棕色的喜鹊紧密排列搭成，鸟身相互交错形成拱形桥面，桥梁从左侧山坡延伸至右侧山坡，成为牛郎织女相会的核心通道。桥上站立着两位古装人物：左侧为牛郎，一位年轻成年男性，肤色较浅，黑发束起并戴冠饰，身着深青色长袍，衣摆飘逸，正面向右侧女子，姿态专注；右侧为织女，一位年轻成年女性，身材纤细，黑发高盘并装饰繁复发簪与流苏，身着粉紫色与淡粉色汉服，袖口宽大，裙摆拖曳在桥边，侧身面向男子，二人隔桥相望，神情温柔静默。远景中可见朦胧的山峦、云雾和古代楼阁剪影，营造出仙境般的中秋夜氛围。整张图色彩以冷色调为主，搭配暖月、鹊群和服饰亮色形成对比，光影柔和，细节丰富，具有浓厚的国风浪漫意境。"
+   ],
+   "widgets_values_named": {
+    "text": "画面呈现为一幅七夕传统节日主题的中国风海报，整体采用横向长卷式构图，背景是深青灰色的夜空与璀璨星空。画面上方悬挂一轮巨大的满月，呈暖白色与淡金色，表面有细腻的云纹肌理和发光晕圈；月亮右侧及周围散布着大小不一的星辰，包括多处十字星芒点缀。画面中段横跨一座巨大的鹊桥，由无数黑色、灰褐色和棕色的喜鹊紧密排列搭成，鸟身相互交错形成拱形桥面，桥梁从左侧山坡延伸至右侧山坡，成为牛郎织女相会的核心通道。桥上站立着两位古装人物：左侧为牛郎，一位年轻成年男性，肤色较浅，黑发束起并戴冠饰，身着深青色长袍，衣摆飘逸，正面向右侧女子，姿态专注；右侧为织女，一位年轻成年女性，身材纤细，黑发高盘并装饰繁复发簪与流苏，身着粉紫色与淡粉色汉服，袖口宽大，裙摆拖曳在桥边，侧身面向男子，二人隔桥相望，神情温柔静默。远景中可见朦胧的山峦、云雾和古代楼阁剪影，营造出仙境般的中秋夜氛围。整张图色彩以冷色调为主，搭配暖月、鹊群和服饰亮色形成对比，光影柔和，细节丰富，具有浓厚的国风浪漫意境。"
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 583,
+   "type": "TE_Qwen_Image_2_1_Prompt_Enhancer",
+   "pos": [
+    6470.337795159218,
+    2614.127591339623
+   ],
+   "size": [
+    515.7363640210646,
+    696.321158559077
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "图片",
+     "name": "图片",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片2",
+     "name": "图片2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片3",
+     "name": "图片3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片4",
+     "name": "图片4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片5",
+     "name": "图片5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片6",
+     "name": "图片6",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片7",
+     "name": "图片7",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "图片8",
+     "name": "图片8",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "输入提示词",
+     "name": "输入提示词",
+     "type": "STRING",
+     "widget": {
+      "name": "输入提示词"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "任务模式",
+     "name": "任务模式",
+     "type": "COMBO",
+     "widget": {
+      "name": "任务模式"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "输出语言",
+     "name": "输出语言",
+     "type": "COMBO",
+     "widget": {
+      "name": "输出语言"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "增强方式",
+     "name": "增强方式",
+     "type": "COMBO",
+     "widget": {
+      "name": "增强方式"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "api_key",
+     "name": "api_key",
+     "type": "STRING",
+     "widget": {
+      "name": "api_key"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "api_base_url",
+     "name": "api_base_url",
+     "type": "STRING",
+     "widget": {
+      "name": "api_base_url"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "STRING",
+     "widget": {
+      "name": "model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "文生图PE模型",
+     "name": "文生图PE模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "文生图PE模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "图生图PE模型",
+     "name": "图生图PE模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "图生图PE模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "主模型",
+     "name": "主模型",
+     "type": "COMBO",
+     "widget": {
+      "name": "主模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mmproj",
+     "name": "mmproj",
+     "type": "COMBO",
+     "widget": {
+      "name": "mmproj"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "最大生成token",
+     "name": "最大生成token",
+     "type": "INT",
+     "widget": {
+      "name": "最大生成token"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "上下文长度",
+     "name": "上下文长度",
+     "type": "INT",
+     "widget": {
+      "name": "上下文长度"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "生成后自动卸载模型",
+     "name": "生成后自动卸载模型",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "生成后自动卸载模型"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "启用思考",
+     "name": "启用思考",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "启用思考"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "增强提示词",
+     "name": "增强提示词",
+     "type": "STRING",
+     "links": [
+      848
+     ]
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE_MAN",
+    "ver": "1431635e9620c362555ed56ae93178451d805d2f",
+    "Node name for S&R": "TE_Qwen_Image_2_1_Prompt_Enhancer"
+   },
+   "widgets_values": [
+    "生成张海报，七夕主题，画面为牛郎和织女在鹊桥相会，国风",
+    "文生图",
+    "中文",
+    "本地官方PE",
+    "",
+    "",
+    "",
+    "qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors",
+    "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+    "Q35-4B-G-UD\\Qwen3.5-4B-UD-Q6_K_XL.gguf",
+    "Q35-4B-G-UD\\mmproj-Qwen3.5-4B-BF16.gguf",
+    4096,
+    8192,
+    666,
+    "fixed",
+    true,
+    false
+   ],
+   "widgets_values_named": {
+    "输入提示词": "生成张海报，七夕主题，画面为牛郎和织女在鹊桥相会，国风",
+    "任务模式": "文生图",
+    "输出语言": "中文",
+    "增强方式": "本地官方PE",
+    "api_key": "",
+    "api_base_url": "",
+    "model": "",
+    "文生图PE模型": "qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors",
+    "图生图PE模型": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+    "主模型": "Q35-4B-G-UD\\Qwen3.5-4B-UD-Q6_K_XL.gguf",
+    "mmproj": "Q35-4B-G-UD\\mmproj-Qwen3.5-4B-BF16.gguf",
+    "最大生成token": 4096,
+    "上下文长度": 8192,
+    "seed": 666,
+    "control_after_generate": "fixed",
+    "生成后自动卸载模型": true,
+    "启用思考": false
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 653,
+   "type": "TESpeedQwenImage21",
+   "pos": [
+    4377.952341198552,
+    2248.082005651302
+   ],
+   "size": [
+    338.1586176451963,
+    228.10520620401257
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 921
+    },
+    {
+     "localized_name": "attention",
+     "name": "attention",
+     "type": "COMBO",
+     "widget": {
+      "name": "attention"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "step_cache",
+     "name": "step_cache",
+     "type": "COMBO",
+     "widget": {
+      "name": "step_cache"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "reuse_threshold",
+     "name": "reuse_threshold",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "reuse_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "start_percent",
+     "name": "start_percent",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "end_percent",
+     "name": "end_percent",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "predictor_error_limit",
+     "name": "predictor_error_limit",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "predictor_error_limit"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "verbose",
+     "name": "verbose",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "verbose"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      915
+     ]
+    },
+    {
+     "localized_name": "status",
+     "name": "status",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE-Speed-QwenImage21",
+    "ver": "12a8dd3692d7563865bcfa4fcabff5acf3c8c463",
+    "Node name for S&R": "TESpeedQwenImage21"
+   },
+   "widgets_values": [
+    "kitchen_int8",
+    "te_predictor",
+    0.06,
+    0,
+    0,
+    0.08,
+    true
+   ],
+   "widgets_values_named": {
+    "attention": "kitchen_int8",
+    "step_cache": "te_predictor",
+    "reuse_threshold": 0.06,
+    "start_percent": 0,
+    "end_percent": 0,
+    "predictor_error_limit": 0.08,
+    "verbose": true
+   },
+   "color": "#233",
+   "bgcolor": "#355"
   }
  ],
  "links": [
@@ -4502,6 +5298,102 @@
    661,
    0,
    483,
+   0,
+   "MODEL"
+  ],
+  [
+   831,
+   532,
+   0,
+   565,
+   0,
+   "IMAGE"
+  ],
+  [
+   832,
+   551,
+   0,
+   565,
+   1,
+   "IMAGE"
+  ],
+  [
+   833,
+   552,
+   0,
+   565,
+   2,
+   "IMAGE"
+  ],
+  [
+   834,
+   554,
+   0,
+   565,
+   3,
+   "IMAGE"
+  ],
+  [
+   835,
+   553,
+   0,
+   565,
+   4,
+   "IMAGE"
+  ],
+  [
+   836,
+   557,
+   0,
+   565,
+   5,
+   "IMAGE"
+  ],
+  [
+   837,
+   556,
+   0,
+   565,
+   6,
+   "IMAGE"
+  ],
+  [
+   838,
+   555,
+   0,
+   565,
+   7,
+   "IMAGE"
+  ],
+  [
+   841,
+   565,
+   0,
+   569,
+   0,
+   "STRING"
+  ],
+  [
+   848,
+   583,
+   0,
+   582,
+   0,
+   "STRING"
+  ],
+  [
+   915,
+   653,
+   0,
+   515,
+   0,
+   "MODEL"
+  ],
+  [
+   921,
+   663,
+   0,
+   653,
    0,
    "MODEL"
   ]
