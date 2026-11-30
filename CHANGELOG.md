@@ -3,6 +3,11 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-11-30（修复 H3 图像高清修复 12K 工作流参数错位 5 报错）
+
+- `workflows/Minimax H3 图像高清修复 12K直出_昇腾适配.json` 核心节点「Minimax H3 图像高清修复 分块」(孤海) 载入后报 **5 个错**（步数超范围、采样器/调度器/视觉编码尺寸/颜色匹配 无效）。根因：该节点现版本 `INPUT_TYPES` 的控件顺序是 `…LoRA强度 → 提示词 → 输出长边 …`，而工作流里 `widgets_values` 还是**旧控件顺序**（LoRA强度后面多了 `LoRA2/LoRA数量` 再到提示词），positional 绑定整体平移——种子默认值 `833914818116436` 落到了「步数」上（超 1–10000 范围），`fixed`/`6`/`lcm` 落到了采样器/调度器/颜色匹配上。按节点源码的控件顺序把 `widgets_values` 重排为正确对位（输出长边 3072 / 分块尺寸 3072 / 视觉编码尺寸 1280 / 种子 833914818116436 / 生成后控制 fixed / 步数 6 / 采样器 lcm / 调度器 simple / 颜色匹配 无 / 释放模型 false / LoRA2 无 / LoRA2强度 1 / LoRA数量 1），逐项通过节点的范围与选项校验（0 报错）。
+- 顺手修正 `widgets_values_named` 里残留的 `CLIP: qwen3vl_32b_minimax_h3_nvfp4_awq`（N 卡 FP4，昇腾不支持）→ `qwen3vl_32b_minimax_h3_int8_convrot`，与 positional 数组及昇腾适配说明一致。
+
 ## 2026-11-30（FeiHou-Easy-H3 缺 torchaudio 导致节点加载失败）
 
 - `ComfyUI-FeiHou-Easy-H3/nodes.py` 顶部硬 `import torchaudio`（只用来做音频重采样 `torchaudio.functional.resample`），缺它整个节点 `ModuleNotFoundError: No module named 'torchaudio'` 加载失败。该节点 `requirements.txt` 没列 torchaudio，而 `install_nodes.sh` 装依赖时统一过滤掉 `torch*` 系列 → 永远装不上。现 `scripts/install_nodes.sh` 在装了 `feihou`/`h3remix` 后补一步：按已装 torch 版本装「能真正 import」的 `torchaudio==<torch 版本>`，装上却 import 崩（与 torch ABI 不匹配）则卸掉以免静默弄挂其它依赖 transformers 的节点，并打印手动办法。
