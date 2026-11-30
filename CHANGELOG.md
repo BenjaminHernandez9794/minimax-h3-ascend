@@ -3,6 +3,11 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-11-30（FeiHou-Easy-H3 缺 torchaudio 导致节点加载失败）
+
+- `ComfyUI-FeiHou-Easy-H3/nodes.py` 顶部硬 `import torchaudio`（只用来做音频重采样 `torchaudio.functional.resample`），缺它整个节点 `ModuleNotFoundError: No module named 'torchaudio'` 加载失败。该节点 `requirements.txt` 没列 torchaudio，而 `install_nodes.sh` 装依赖时统一过滤掉 `torch*` 系列 → 永远装不上。现 `scripts/install_nodes.sh` 在装了 `feihou`/`h3remix` 后补一步：按已装 torch 版本装「能真正 import」的 `torchaudio==<torch 版本>`，装上却 import 崩（与 torch ABI 不匹配）则卸掉以免静默弄挂其它依赖 transformers 的节点，并打印手动办法。
+- 旁注：启动日志里 `KJNodes: PatchTritonVAE ... No module named 'triton'` 是**无害的**——triton 没有昇腾/aarch64 轮子，只有 `PatchTritonVAE` 这一个可选节点不可用，KJNodes 其余节点与 H3 Remix 工作流不受影响。
+
 ## 2026-11-30（N 卡部署脚本 setup_nvidia.sh 对齐 setup.sh）
 
 - 把 `setup.sh` 的通用能力同步进 `scripts/setup_nvidia.sh`（去掉所有昇腾/NPU 相关）：`--comfy-home`（记到 `.comfy_home`，其它脚本沿用）、`--gh-proxy`（GitHub 代理，失败自动回退直连）、`--nodes`（调 `install_nodes.sh`）、`--no-install-uv`/`USE_UV`（uv 加速，经 `scripts/pip_fast.sh`，失败回退 pip）、`-h`。torch 走 CUDA 通道（`--cuda cu124`，默认 cu124，50 系 Blackwell 用 cu128），已装则不重装；依赖安装沿用 setup.sh 的 pip 约束锁版本、模板元包 `--no-deps`+补 core/json、坏 torchaudio 卸载、pip<20.3 自动升级等逻辑。保留原有「锁定 commit 克隆原生 ComfyUI + 官方 Turbo 节点 + 装工作流 + `download_models_nvidia.sh`」路线，不打补丁。未在 N 卡真机实测。
