@@ -239,10 +239,58 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def download_whole(session, final_url, orig_url, path):
+    """整文件单连接下载：不发 Range、不按 Content-Length 校验长度。
+    用于没有 LFS 元数据（sha 为 None）的小文件——HF/镜像给这类非 LFS 文本文件
+    的 Content-Length 可能是压缩后的长度或中转页长度（与实际 GET 体积不符），
+    用分段+长度断言会误报『分段不完整』。这里以服务器实际返回的字节为准。"""
+    fname = os.path.basename(path)
+    part = path + ".part"
+    for attempt in range(RETRIES):
+        try:
+            r = session.get(final_url, headers=auth_headers(final_url), stream=True,
+                            allow_redirects=True, timeout=90)
+            if r.status_code in (403, 410) and final_url != orig_url:
+                final_url = probe(session, orig_url)[0]
+                raise RuntimeError(f"链接过期（{r.status_code}），已刷新")
+            r.raise_for_status()
+            got = 0
+            with open(part, "wb") as t:
+                for buf in r.iter_content(1 << 20):
+                    if buf:
+                        t.write(buf); got += len(buf)
+                        with lock:
+                            total[0] += len(buf)
+            if got == 0:
+                raise RuntimeError("空响应")
+            os.replace(part, path)
+            for p in (path + ".part.json",):
+                if os.path.exists(p):
+                    os.remove(p)
+            return True
+        except Exception as e:
+            print(f"  [重试 {attempt + 1}/{RETRIES}] {fname}: {repr(e)[:80]}", flush=True)
+            time.sleep(min(2 ** attempt, 30))
+    print(f"[未完成] {fname}：整文件下载失败", flush=True)
+    return False
+
+
+# 走单连接整文件下载的阈值：没有 LFS 元数据且声明大小不超过这个值的，按小文件处理
+SMALL_FILE_MAX = int(os.environ.get("SMALL_FILE_MAX_MB", "16")) * 1024 * 1024
+
+
 def download(session, url, path, nconn, verify):
     fname = os.path.basename(path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     final, size, sha, ranges_ok = probe(session, url)
+    # 非 LFS 小文件（args.json、config.json 等）：没有可信的 sha/大小，整文件下载即可，
+    # 避免镜像返回错误 Content-Length 导致分段校验失败。
+    if sha is None and (size is None or size <= SMALL_FILE_MAX):
+        if os.path.exists(path) and os.path.getsize(path) > 0 and size is not None and os.path.getsize(path) == size:
+            print(f"[跳过] {fname} ({size} 字节 已存在)")
+            return True
+        print(f"[下载] {fname} (整文件)", flush=True)
+        return download_whole(session, final, url, path)
     if size is None:
         raise RuntimeError(f"{fname}: 服务器未返回文件大小")
 
