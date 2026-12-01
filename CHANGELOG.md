@@ -3,6 +3,16 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-01（新增 MOSS 文生图昇腾适配工作流）
+
+- `workflows/MOSS-Image_文生图_昇腾适配.json`：用户的 MOSS 文生图工作流。节点都能在 NPU 上跑（没有 Sage / comfy kitchen 注意力 / Windows .pyd 的启用节点），所以只改了：
+  - 加载器文件名对齐模型清单：`Moss_image_sft_bf16` → `Moss_image/moss_image_sft_bf16.safetensors`，`Moss_qwen3.5_9b_int8_convrot` → `qwen3.5_9b_int8_convrot.safetensors`，`Klein和Moss_flux2_vae` → `flux2-vae.safetensors`（子图内外同步）。
+  - `easy stylesSelector` 的 `krea2_397styles-photography_摄影`（第三方 Civitai 风格包，不在 Easy-Use 里，缺了会报 value not in list）→ `fooocus_styles`。原工作流没选任何风格，节点直接透传，出图不变。
+  - 旁路节点 12 个原样保留（含 comfyUI-llama-TE 反推子图）。
+- `install_nodes.sh`：新增 `zzm`（jimzzm/comfyui-zzm，LoRA Loader 🆎）、`wasns`（WAS Node Suite，WASFreeMemory）、`pysssss`（ComfyUI-Custom-Scripts，PlaySound）和别名 `mosst2i`。
+- `moss_image.txt`：新增标签 `t2iloras`，下载「美学」组默认启用的 4 个 Civitai LoRA（TJFilm V1、Fever Dream、Afterlight、Midjourney Style SFT）。Afterlight 按名字推断；「更多细节KOOK-Base-观澜」在 Civitai 上没找到，要自己拷。
+- 未在 910B 实测。
+
 ## 2026-12-01（Qwen-Image 2.1 两个工作流恢复被删掉的已旁路节点）
 
 - `workflows/Qwen-Image-2.1_图像编辑+生图流_昇腾适配.json`：放回原工作流里 5 个已旁路（bypass）的节点和它们的连线：TE_Qwen_Image_2_1_Prompt_Enhancer ×2、TE_text_display ×2、TESpeedQwenImage21（653）。现在旁路节点 31 个，和原版一致。
