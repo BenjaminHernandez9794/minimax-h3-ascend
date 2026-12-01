@@ -4,6 +4,7 @@
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
 ## 2026-12-01（新增 VOSR2 + SeedVR2 极速高清修复昇腾适配工作流）
+- 修复 `scripts/dl_models.py` 下载非 LFS 小文本文件（`args.json`、`config.json` 等）报 `分段不完整 816/20` 的问题：HF 及其镜像给这类文件返回的 Content-Length 可能是压缩后长度或中转页长度，与实际 GET 到的字节数不符，分段+长度断言会误判。现在对没有 LFS 元数据（无 sha）且声明大小 ≤16MB 的文件改用单连接整文件下载，以实际返回字节为准（`SMALL_FILE_MAX_MB` 可调）。LFS 权重（有 sha）仍走原来的分段+校验+断点续传。VOSR2 的 args.json/config.json 正是这种情况。
 
 - `workflows/VOSR2+SeedVR2_极速高清修复_昇腾适配.json`：先 VOSR 2.0 一步 4 倍放大，再 SeedVR2 7B 一步精修。
   - `KSamplerAdvanced` 调度器 `beta57` → `beta`。`beta57` 是 RES4LYF 插件注册的，原生 ComfyUI 没有，会报 value not in list。工作流只采 1 步，两种 beta 调度都是 [sigma_max, 0]，结果一样。
