@@ -3,6 +3,16 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-01（新增 VOSR2 + SeedVR2 极速高清修复昇腾适配工作流）
+
+- `workflows/VOSR2+SeedVR2_极速高清修复_昇腾适配.json`：先 VOSR 2.0 一步 4 倍放大，再 SeedVR2 7B 一步精修。
+  - `KSamplerAdvanced` 调度器 `beta57` → `beta`。`beta57` 是 RES4LYF 插件注册的，原生 ComfyUI 没有，会报 value not in list。工作流只采 1 步，两种 beta 调度都是 [sigma_max, 0]，结果一样。
+  - 两个 `GH_ImageVideoComparer` 去掉了 RunningHub 的临时预览缓存（指向 RunningHub 的 COS 地址），不影响执行。
+  - 其余节点和连线不动，1 个旁路节点保留。
+- `VOSR2ModelLoader` / `VOSR2Upscale` 来自 ylchen333/ComfyUI-VOSR2：纯 PyTorch（SDPA 注意力，CPU 随机数），设备走 comfy.model_management，NPU 可用。`install_nodes.sh` 新增 `vosr2` 和别名 `vosr2sr`。
+- 新模型清单 `model_lists/vosr2_seedvr2.txt`（约 14.6GB）：CSWRY/VOSR 的 VOSR2 DiT + Qwen-Image 2D VAE 放到 `models/vosr2/VOSR2/`，加 SeedVR2 7B int8 + VAE。DINOv2-L 由节点首次运行时自己下载转换（需要 HF_ENDPOINT 镜像）。
+- 未在 910B 实测。
+
 ## 2026-12-01（新增 MOSS 文生图昇腾适配工作流）
 
 - `workflows/MOSS-Image_文生图_昇腾适配.json`：用户的 MOSS 文生图工作流。节点都能在 NPU 上跑（没有 Sage / comfy kitchen 注意力 / Windows .pyd 的启用节点），所以只改了：

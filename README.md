@@ -157,6 +157,8 @@ bash scripts/install_nodes.sh --list    # 可选名称与别名
 
 **MOSS 文生图**（`workflows/MOSS-Image_文生图_昇腾适配.json`）：节点 `bash scripts/install_nodes.sh mosst2i`，模型 `bash scripts/download_models.sh -l moss_image.txt --with bf16,vaefull,t2iloras`（Civitai 需 `CIVITAI_TOKEN`）。改动只有 4 处：主模型 / 文本编码器 / VAE 文件名改成清单里的名字（SFT bf16、qwen3.5_9b_int8_convrot、flux2-vae），风格选择器的 `krea2_397styles` 改成内置 `fooocus_styles`（原来就没选任何风格，出图不变；想用 397 风格把 Civitai「Ray Style Switching Extension」的 json 放进 `custom_nodes/ComfyUI-Easy-Use/styles/` 再选回来）。旁路节点全部保留。LoRA Loader 🆎「美学」组里「更多细节KOOK-Base-观澜」需要自己拷进 `models/loras/`，其余 4 个清单会下。
 
+**VOSR2 + SeedVR2 极速高清修复**（`workflows/VOSR2+SeedVR2_极速高清修复_昇腾适配.json`）：节点 `bash scripts/install_nodes.sh vosr2sr`，模型 `bash scripts/download_models.sh -l vosr2_seedvr2.txt`（约 14.6GB）。VOSR2 第一次运行会自己从 HF 下 DINOv2-L（约 1.2GB），国内先 `export HF_ENDPOINT=https://hf-mirror.com` 再启动 ComfyUI。改动：`KSamplerAdvanced` 调度器 `beta57`（RES4LYF 插件注册的，原生 ComfyUI 没有）→ 内置 `beta`，这里只采 1 步，两者给出的 sigma 一样，出图不变；对比节点里 RunningHub 的临时预览缓存清掉了。其余原样，旁路节点保留。
+
 **Qwen-Image 2.1 两个扩展工作流昇腾适配**（`workflows/Qwen-Image-2.1_图像编辑+生图流_昇腾适配.json`、`Qwen-Image-2.1_自定义skill+姿态+放大_昇腾适配.json`）：
 
 - 图像编辑+生图流：删除 `TESpeedQwenImage21`（tl2012tl，Windows `.pyd`，kitchen_int8 仅 N/A 卡）与 TE_MAN 提示词增强节点，模型直连 `QwenImage21Cache`→`KSampler`，路径反斜杠改 `/`。节点 `bash scripts/install_nodes.sh qwen21`。
@@ -312,7 +314,7 @@ git clone https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git
 │   └── ...
 ├── nodes/                      # 随仓库分发的自定义节点（Goohai-ImageLibrary-Comfyui）
 ├── model_lists/                # 模型下载清单（ascend.txt / nvidia.txt，格式见其 README）
-├── workflows/                  # 22 个工作流 JSON
+├── workflows/                  # 23 个工作流 JSON
 ├── assets/                     # 昇腾适配补丁 + 验证版节点 + 演示图
 ├── docs/
 │   ├── 出片操作手册.md
