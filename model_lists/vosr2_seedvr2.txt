@@ -1,0 +1,21 @@
+# VOSR2 + SeedVR2 极速高清修复（workflows/VOSR2+SeedVR2_极速高清修复_昇腾适配.json）
+#
+# 用法:
+#   bash scripts/download_models.sh -l vosr2_seedvr2.txt --dry-run
+#   bash scripts/download_models.sh -l vosr2_seedvr2.txt              # 约 14.6GB
+#
+# 先 VOSR 2.0 一步 4 倍放大（1.4B DiT + Qwen-Image 2D VAE），再 SeedVR2 7B 一步精修。
+# VOSR2 文件放在 models/vosr2/VOSR2/ 下（节点只认这个目录结构）。
+# 第三块 DINOv2-L 视觉编码器（约 1.2GB）节点会在第一次运行时自己从 HF 下载并转成 safetensors，
+# 国内机器请在启动 ComfyUI 前 export HF_ENDPOINT=https://hf-mirror.com。
+#
+# 节点: bash scripts/install_nodes.sh vosr2sr
+#@default
+# ---- VOSR 2.0（CSWRY/VOSR）----
+CSWRY/VOSR:VOSR2/args.json                                      vosr2/VOSR2/
+CSWRY/VOSR:VOSR2/checkpoints/ema_model.safetensors              vosr2/VOSR2/checkpoints/
+CSWRY/VOSR:Qwen-Image-vae-2d/config.json                        vosr2/VOSR2/Qwen-Image-vae-2d/
+CSWRY/VOSR:Qwen-Image-vae-2d/diffusion_pytorch_model.safetensors  vosr2/VOSR2/Qwen-Image-vae-2d/
+# ---- SeedVR2（ComfyUI 内置节点）----
+Comfy-Org/SeedVR2:diffusion_models/seedvr2_7b_int8_convrot.safetensors   diffusion_models
+Comfy-Org/SeedVR2:vae/seedvr2_ema_vae_fp16.safetensors                   vae
