@@ -658,7 +658,9 @@
      "localized_name": "文本",
      "name": "文本",
      "type": "STRING",
-     "links": []
+     "links": [
+      362
+     ]
     }
    ],
    "properties": {
@@ -920,7 +922,7 @@
      "localized_name": "图片",
      "name": "images",
      "type": "IMAGE",
-     "link": null
+     "link": 368
     },
     {
      "localized_name": "文件名前缀",
@@ -981,7 +983,7 @@
      "localized_name": "图像_B",
      "name": "image_b",
      "type": "IMAGE",
-     "link": null
+     "link": 370
     }
    ],
    "outputs": [
@@ -1047,7 +1049,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      369
+      369,
+      372
      ]
     },
     {
@@ -1103,7 +1106,9 @@
      "localized_name": "整数",
      "name": "整数",
      "type": "INT",
-     "links": []
+     "links": [
+      374
+     ]
     }
    ],
    "properties": {
@@ -1474,6 +1479,426 @@
    ],
    "color": "#432",
    "bgcolor": "#653"
+  },
+  {
+   "id": 261,
+   "type": "TE_text_display",
+   "pos": [
+    9839.019577618436,
+    1333.5707033989552
+   ],
+   "size": [
+    448.5137273223536,
+    579.5948418168539
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "input_text",
+     "name": "input_text",
+     "shape": 7,
+     "type": "STRING",
+     "link": 362
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE_MAN",
+    "ver": "1431635e9620c362555ed56ae93178451d805d2f",
+    "Node name for S&R": "TE_text_display",
+    "te_text_display_saved_text": "这张照片是一张垂直逼真的肖像照片，照片中一位年轻的亚洲女性在黄昏时分站在花园里，色调为深紫色、暖金色日落琥珀色和浅景深的软炭灰色。背景是一个郁郁葱葱的花园，在她身后渐渐变成一片模糊的黑暗：左边是一排修剪整齐的深绿色树篱，她身后是一条蜿蜒的石路，右边是一个高大细长的白色紫藤架，前景下方是一片长满青苔的地面。在左上角，一条白色石凳的顶部被阴影部分遮挡，其表面捕捉到最后一缕褪色的光线。在画面的中上部，天空从地平线附近的淡紫色过渡到上方的深靛蓝色，柔和的橙色和粉色条纹表明云层在顶部边缘附近破裂。这个女人占据了画面的中心右侧，她的身体略微向左倾斜，目光向前和向下指向相机，她的脸被温暖的环境光照亮，而她的脸的左侧仍然处于凉爽的阴影中。她的头发是深棕色的波波头，刘海衬托着她的脸，她的肤色看起来白皙光滑，有着微妙的光泽。她穿着一件长袖连衣裙，采用柔和的海军蓝面料，明显有粗糙的亚麻布纹理，裙摆直垂到脚踝。当她的手臂放在身边时，她左手腕上的一个小银手镯捕捉到了明亮的镜面亮点。在左下角的前景中，一簇红玫瑰放在一个深色的陶瓷花盆里，花瓣上有可见的水滴，反射着夕阳的光线。在她身后的右边，一扇锻铁门微微半开着，它的垂直栅栏在地上投下了尖锐的线性阴影。在左边远处的背景中，在黑暗的天空中，一座房子的屋顶轮廓几乎看不见，窗户看起来像是温暖的黄色光点。灯光是s的混合体\n柔和温暖的夕阳从右边射来，而坚硬凉爽的阴影从左边射来，营造出高对比度的明暗对比效果，突出了她的衣服和树叶的质感。整体构图以强烈的垂直轴平衡，情绪温暖忧郁，风格自然主义纪录片，情绪安静大气。"
+   },
+   "widgets_values": [
+    "这张照片是一张垂直逼真的肖像照片，照片中一位年轻的亚洲女性在黄昏时分站在花园里，色调为深紫色、暖金色日落琥珀色和浅景深的软炭灰色。背景是一个郁郁葱葱的花园，在她身后渐渐变成一片模糊的黑暗：左边是一排修剪整齐的深绿色树篱，她身后是一条蜿蜒的石路，右边是一个高大细长的白色紫藤架，前景下方是一片长满青苔的地面。在左上角，一条白色石凳的顶部被阴影部分遮挡，其表面捕捉到最后一缕褪色的光线。在画面的中上部，天空从地平线附近的淡紫色过渡到上方的深靛蓝色，柔和的橙色和粉色条纹表明云层在顶部边缘附近破裂。这个女人占据了画面的中心右侧，她的身体略微向左倾斜，目光向前和向下指向相机，她的脸被温暖的环境光照亮，而她的脸的左侧仍然处于凉爽的阴影中。她的头发是深棕色的波波头，刘海衬托着她的脸，她的肤色看起来白皙光滑，有着微妙的光泽。她穿着一件长袖连衣裙，采用柔和的海军蓝面料，明显有粗糙的亚麻布纹理，裙摆直垂到脚踝。当她的手臂放在身边时，她左手腕上的一个小银手镯捕捉到了明亮的镜面亮点。在左下角的前景中，一簇红玫瑰放在一个深色的陶瓷花盆里，花瓣上有可见的水滴，反射着夕阳的光线。在她身后的右边，一扇锻铁门微微半开着，它的垂直栅栏在地上投下了尖锐的线性阴影。在左边远处的背景中，在黑暗的天空中，一座房子的屋顶轮廓几乎看不见，窗户看起来像是温暖的黄色光点。灯光是s的混合体\n柔和温暖的夕阳从右边射来，而坚硬凉爽的阴影从左边射来，营造出高对比度的明暗对比效果，突出了她的衣服和树叶的质感。整体构图以强烈的垂直轴平衡，情绪温暖忧郁，风格自然主义纪录片，情绪安静大气。"
+   ],
+   "widgets_values_named": {
+    "text": "这张照片是一张垂直逼真的肖像照片，照片中一位年轻的亚洲女性在黄昏时分站在花园里，色调为深紫色、暖金色日落琥珀色和浅景深的软炭灰色。背景是一个郁郁葱葱的花园，在她身后渐渐变成一片模糊的黑暗：左边是一排修剪整齐的深绿色树篱，她身后是一条蜿蜒的石路，右边是一个高大细长的白色紫藤架，前景下方是一片长满青苔的地面。在左上角，一条白色石凳的顶部被阴影部分遮挡，其表面捕捉到最后一缕褪色的光线。在画面的中上部，天空从地平线附近的淡紫色过渡到上方的深靛蓝色，柔和的橙色和粉色条纹表明云层在顶部边缘附近破裂。这个女人占据了画面的中心右侧，她的身体略微向左倾斜，目光向前和向下指向相机，她的脸被温暖的环境光照亮，而她的脸的左侧仍然处于凉爽的阴影中。她的头发是深棕色的波波头，刘海衬托着她的脸，她的肤色看起来白皙光滑，有着微妙的光泽。她穿着一件长袖连衣裙，采用柔和的海军蓝面料，明显有粗糙的亚麻布纹理，裙摆直垂到脚踝。当她的手臂放在身边时，她左手腕上的一个小银手镯捕捉到了明亮的镜面亮点。在左下角的前景中，一簇红玫瑰放在一个深色的陶瓷花盆里，花瓣上有可见的水滴，反射着夕阳的光线。在她身后的右边，一扇锻铁门微微半开着，它的垂直栅栏在地上投下了尖锐的线性阴影。在左边远处的背景中，在黑暗的天空中，一座房子的屋顶轮廓几乎看不见，窗户看起来像是温暖的黄色光点。灯光是s的混合体\n柔和温暖的夕阳从右边射来，而坚硬凉爽的阴影从左边射来，营造出高对比度的明暗对比效果，突出了她的衣服和树叶的质感。整体构图以强烈的垂直轴平衡，情绪温暖忧郁，风格自然主义纪录片，情绪安静大气。"
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 274,
+   "type": "TESpeedVOSR2Settings",
+   "pos": [
+    12765.457165402062,
+    1646.2839516185343
+   ],
+   "size": [
+    270.4128703431578,
+    370
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "quality_profile",
+     "name": "quality_profile",
+     "type": "COMBO",
+     "widget": {
+      "name": "quality_profile"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tile_strategy",
+     "name": "tile_strategy",
+     "type": "COMBO",
+     "widget": {
+      "name": "tile_strategy"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tile_size",
+     "name": "tile_size",
+     "type": "INT",
+     "widget": {
+      "name": "tile_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tile_overlap",
+     "name": "tile_overlap",
+     "type": "INT",
+     "widget": {
+      "name": "tile_overlap"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "vae_tile_size",
+     "name": "vae_tile_size",
+     "type": "INT",
+     "widget": {
+      "name": "vae_tile_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "vae_tile_overlap",
+     "name": "vae_tile_overlap",
+     "type": "INT",
+     "widget": {
+      "name": "vae_tile_overlap"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image_batch",
+     "name": "image_batch",
+     "type": "INT",
+     "widget": {
+      "name": "image_batch"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "frame_batch",
+     "name": "frame_batch",
+     "type": "INT",
+     "widget": {
+      "name": "frame_batch"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "dino_batch",
+     "name": "dino_batch",
+     "type": "INT",
+     "widget": {
+      "name": "dino_batch"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal_cache",
+     "name": "temporal_cache",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "temporal_cache"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cache_threshold",
+     "name": "cache_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cache_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cache_refresh",
+     "name": "cache_refresh",
+     "type": "INT",
+     "widget": {
+      "name": "cache_refresh"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "memory_policy",
+     "name": "memory_policy",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_policy"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "color_alignment",
+     "name": "color_alignment",
+     "type": "COMBO",
+     "widget": {
+      "name": "color_alignment"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "settings",
+     "name": "settings",
+     "type": "TE_SPEED_VOSR2_SETTINGS",
+     "links": [
+      373
+     ]
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE-Speed-VOSR2",
+    "ver": "c56469eee9b78ecd272a48469a0a7bf22cb64e38",
+    "Node name for S&R": "TESpeedVOSR2Settings"
+   },
+   "widgets_values": [
+    "speed",
+    "auto",
+    512,
+    32,
+    1024,
+    32,
+    1,
+    2,
+    2,
+    false,
+    0.003,
+    4,
+    "auto",
+    "wavelet"
+   ],
+   "widgets_values_named": {
+    "quality_profile": "speed",
+    "tile_strategy": "auto",
+    "tile_size": 512,
+    "tile_overlap": 32,
+    "vae_tile_size": 1024,
+    "vae_tile_overlap": 32,
+    "image_batch": 1,
+    "frame_batch": 2,
+    "dino_batch": 2,
+    "temporal_cache": false,
+    "cache_threshold": 0.003,
+    "cache_refresh": 4,
+    "memory_policy": "auto",
+    "color_alignment": "wavelet"
+   }
+  },
+  {
+   "id": 275,
+   "type": "TESpeedVOSR2Image",
+   "pos": [
+    12765.610975633106,
+    1440.0366531271513
+   ],
+   "size": [
+    270,
+    146
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "TE_SPEED_VOSR2_MODEL",
+     "link": 371
+    },
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 372
+    },
+    {
+     "localized_name": "settings",
+     "name": "settings",
+     "shape": 7,
+     "type": "TE_SPEED_VOSR2_SETTINGS",
+     "link": 373
+    },
+    {
+     "localized_name": "scale",
+     "name": "scale",
+     "type": "INT",
+     "widget": {
+      "name": "scale"
+     },
+     "link": 374
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      368,
+      370
+     ]
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE-Speed-VOSR2",
+    "ver": "c56469eee9b78ecd272a48469a0a7bf22cb64e38",
+    "Node name for S&R": "TESpeedVOSR2Image"
+   },
+   "widgets_values": [
+    2,
+    666,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "scale": 2,
+    "seed": 666,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 276,
+   "type": "TESpeedVOSR2Loader",
+   "pos": [
+    12765.631319299016,
+    1230.3812431145982
+   ],
+   "size": [
+    270,
+    154
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model_bundle",
+     "name": "model_bundle",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_bundle"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "precision",
+     "name": "precision",
+     "type": "COMBO",
+     "widget": {
+      "name": "precision"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "memory_policy",
+     "name": "memory_policy",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_policy"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "torch_compile",
+     "name": "torch_compile",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "torch_compile"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "vae_encode_amp",
+     "name": "vae_encode_amp",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "vae_encode_amp"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "TE_SPEED_VOSR2_MODEL",
+     "links": [
+      371
+     ]
+    }
+   ],
+   "properties": {
+    "aux_id": "tl2012tl/TE-Speed-VOSR2",
+    "ver": "c56469eee9b78ecd272a48469a0a7bf22cb64e38",
+    "Node name for S&R": "TESpeedVOSR2Loader"
+   },
+   "widgets_values": [
+    "VOSR2",
+    "auto",
+    "auto",
+    false,
+    false
+   ],
+   "widgets_values_named": {
+    "model_bundle": "VOSR2",
+    "precision": "auto",
+    "memory_policy": "auto",
+    "torch_compile": false,
+    "vae_encode_amp": false
+   },
+   "color": "#323",
+   "bgcolor": "#535"
   }
  ],
  "links": [
@@ -1556,6 +1981,62 @@
    282,
    0,
    "IMAGE"
+  ],
+  [
+   362,
+   262,
+   0,
+   261,
+   0,
+   "STRING"
+  ],
+  [
+   368,
+   275,
+   0,
+   272,
+   0,
+   "IMAGE"
+  ],
+  [
+   370,
+   275,
+   0,
+   273,
+   1,
+   "IMAGE"
+  ],
+  [
+   371,
+   276,
+   0,
+   275,
+   0,
+   "TE_SPEED_VOSR2_MODEL"
+  ],
+  [
+   372,
+   277,
+   0,
+   275,
+   1,
+   "IMAGE"
+  ],
+  [
+   373,
+   274,
+   0,
+   275,
+   2,
+   "TE_SPEED_VOSR2_SETTINGS"
+  ],
+  [
+   374,
+   278,
+   0,
+   275,
+   3,
+   "INT"
   ]
  ],
  "groups": [

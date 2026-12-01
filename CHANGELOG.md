@@ -3,6 +3,13 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-01（Qwen-Image 2.1 两个工作流恢复被删掉的已旁路节点）
+
+- `workflows/Qwen-Image-2.1_图像编辑+生图流_昇腾适配.json`：放回原工作流里 5 个已旁路（bypass）的节点和它们的连线：TE_Qwen_Image_2_1_Prompt_Enhancer ×2、TE_text_display ×2、TESpeedQwenImage21（653）。现在旁路节点 31 个，和原版一致。
+- `workflows/Qwen-Image-2.1_自定义skill+姿态+放大_昇腾适配.json`：放回 4 个已旁路节点和连线：TE_text_display（261）、TESpeedVOSR2Settings/Image/Loader（274–276）。旁路节点 17 个，和原版一致。
+- 这些节点在 NPU 上装不了（tl2012tl 的 Windows .pyd），载入时前端会提示缺节点，可以忽略；它们处于旁路状态，不参与执行。原来被启用、因为 NPU 不能跑而替换掉的节点（例如 TESpeedQwenImage21 #649）不受这次改动影响。
+- 其余已适配的工作流已逐个核对，旁路节点都没少。
+
 ## 2026-11-30（撤回 #37 的控件重排：H3 12K 工作流恢复原 widgets_values 顺序）
 
 - #37 判断错了，已回退。孤海「Minimax H3 图像高清修复 分块」最新版（2a87be1）的前端 JS（`web/js/goohai_h3_tiled_upscale.js` `installLoraControls`）会把 `LoRA2`、`LoRA2强度` 挪到 `LoRA强度` 后面，所以前端序列化顺序是 `…LoRA强度, LoRA2, LoRA2强度, 提示词, 输出长边 … 释放模型, LoRA数量`，和后端 `INPUT_TYPES` 顺序不同。工作流原来的数组就是这个顺序，是对的；#37 按后端顺序重排后，前端载入整体错 2 位（提示词显示 3072、输出长边 1280、分块尺寸变成种子值）。已恢复原顺序，保留 #37 里 `widgets_values_named` CLIP 改 int8_convrot 那处。
