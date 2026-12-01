@@ -7,6 +7,7 @@
 #   bash scripts/download_models.sh -l moss_image.txt --with seedvr2       # 加 SeedVR2 超分
 #   bash scripts/download_models.sh -l moss_image.txt --with turbo8,mix    # 加 8步蒸馏 LoRA + 风格混合模型
 #   bash scripts/download_models.sh -l moss_image.txt --with paxsinica,anime2real  # Spectrum 加速流 / 动漫转真实流（workflows/MOSS-Image_*_昇腾适配.json）
+#   bash scripts/download_models.sh -l moss_image.txt --with bf16,vaefull,t2iloras  # MOSS 文生图（workflows/MOSS-Image_文生图_昇腾适配.json）
 #
 # 标签:
 #   (无标签)  必需：工作流默认启用（mode=0）的那一组——SFT INT8 主模型 + Qwen3.5-9B INT8 文本编码器 + flux2 小 VAE   约 15.4GB
@@ -28,6 +29,9 @@
 #   miaomiao   喵喵后宫 MOSS（二次元，Base 系）   euler/er_sde + simple  CFG 3  25-50 步 约 5.41GB
 #   paxsinica  Moss-PaxSinica V3 INT8（Spectrum 加速流 / 动漫转真实流的主模型）   er_sde + simple  CFG 2.5  25 步  约 5.29GB
 #   anime2real 漫转真 LoRA（oreolove「moss_Anime to Real LoRA」，动漫转真实流用，按文件名推断）     约 0.28GB
+#   t2iloras   MOSS 文生图工作流「美学」组默认启用的 LoRA（放 loras/Moss/，文件名按工作流）：TJFilm 电影胶片 V1、
+#              Fever Dream、Afterlight（Civitai「[Moss] Afterlight」V1，按名字推断就是工作流里的「逆光(余晖)」）、
+#              Midjourney Style SFT。「更多细节KOOK-Base-观澜」在 Civitai 上没找到，需自行拷入        约 0.45GB
 #   全部特调: --with mix,dirty,pornmaster,qizhen,artius,imagine,miaomiao,paxsinica   （约 44.9GB）
 #
 # Civitai 下载需要 API Key（civitai.com → 用户设置 → API Keys）:
@@ -85,3 +89,8 @@ civitai:3459363@3361046   loras/Moss_image/Moss-漫转真real2anime.safetensors 
 # ---- SeedVR2 超分（放大组）----
 Comfy-Org/SeedVR2:diffusion_models/seedvr2_7b_int8_convrot.safetensors   diffusion_models   seedvr2
 Comfy-Org/SeedVR2:vae/seedvr2_ema_vae_fp16.safetensors                   vae   seedvr2
+# ---- MOSS 文生图「美学」组 LoRA（LoRA Loader 🆎 按文件名匹配，子目录随意）----
+civitai:3413455@3305958   loras/Moss/Moss_电影胶片TJFilmMoss_V1.safetensors                     t2iloras
+civitai:3418563@3312049   loras/Moss/Moss_梦幻风格feverdream-epoch-07.safetensors               t2iloras
+civitai:3424873@3319574   loras/Moss/Moss_逆光(余晖)Afterlight_v1.safetensors                    t2iloras
+civitai:3429909@3325616   loras/Moss/Moss_midjourneystyle-moss-image-sft-epoch-10.safetensors   t2iloras

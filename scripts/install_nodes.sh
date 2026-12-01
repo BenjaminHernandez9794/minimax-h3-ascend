@@ -28,6 +28,11 @@
 #         essentials  = cubiq/ComfyUI_essentials（ImageSmartSharpen+ 等）
 #         llamate     = comfyUI-llama-TE（tl2012tl，纯 Python，本地 GGUF 多模态反推/Skill 提示词；依赖 llama-cpp-python）
 #         cnaux       = comfyui_controlnet_aux（DWPreprocessor 等姿态/控制图预处理）
+#         zzm         = comfyui-zzm（jimzzm，LoRA Loader 🆎 多 LoRA 分组栈等，纯 Python 无依赖）
+#         wasns       = WAS Node Suite（WASasquatch，WASFreeMemory 释放显存等；走 ComfyUI 设备管理，NPU 可用）
+#         pysssss     = ComfyUI-Custom-Scripts（pysssss，PlaySound 出图提示音等，纯前端）
+#         mosst2i     = goohai,rgthree,easyuse,kjnodes,layerstyle,essentials,zzm,wasns,pysssss,npumon
+#                       （MOSS 文生图工作流 workflows/MOSS-Image_文生图_昇腾适配.json；旁路的反推组另需 llamate）
 #   也可直接写 https://github.com/<作者>/<仓库>
 #   --no-install-uv 没有 uv 时不自动安装、直接用 pip
 #   环境变量: COMFY_HOME（默认取 setup.sh 记下的目录，否则 /mnt/workspace/ComfyUI）、PIP_MIRROR、GH_PROXY、UV_AUTO_INSTALL、USE_UV
@@ -60,6 +65,9 @@ declare -A NODE_URL=(
     [essentials]=https://github.com/cubiq/ComfyUI_essentials.git
     [llamate]=https://github.com/tl2012tl/comfyUI-llama-TE.git
     [cnaux]=https://github.com/Fannovel16/comfyui_controlnet_aux.git
+    [zzm]=https://github.com/jimzzm/comfyui-zzm.git
+    [wasns]=https://github.com/WASasquatch/was-node-suite-comfyui.git
+    [pysssss]=https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git
 )
 declare -A NODE_ALIAS=(
     [qwen21]="goohai goohaipe rgthree layerstyle t8 encpng fisherpose npumon"
@@ -68,6 +76,7 @@ declare -A NODE_ALIAS=(
     [moss-full]="rgthree easyuse npumon spectrummoss essentials layerstyle seedvr2"
     [h3remix]="feihou feihoutools kjnodes"
     [qwen21ext]="rgthree easyuse llamate cnaux npumon"
+    [mosst2i]="goohai rgthree easyuse kjnodes layerstyle essentials zzm wasns pysssss npumon"
 )
 
 ITEMS=()
@@ -76,8 +85,8 @@ while [ $# -gt 0 ]; do
         --gh-proxy)   GH_PROXY="${2:?--gh-proxy 需要一个地址}"; shift 2 ;;
         --gh-proxy=*) GH_PROXY="${1#*=}"; shift ;;
         --list)
-            for k in goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes; do printf '  %-11s %s\n' "$k" "${NODE_URL[$k]}"; done
-            for k in qwen21 qwen21-full qwen21ext moss moss-full h3remix; do printf '  %-11s = %s\n' "$k" "${NODE_ALIAS[$k]}"; done
+            for k in goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes spectrummoss essentials llamate cnaux zzm wasns pysssss; do printf '  %-11s %s\n' "$k" "${NODE_URL[$k]}"; done
+            for k in qwen21 qwen21-full qwen21ext moss moss-full mosst2i h3remix; do printf '  %-11s = %s\n' "$k" "${NODE_ALIAS[$k]}"; done
             exit 0 ;;
         --no-install-uv) UV_AUTO_INSTALL=0; shift ;;
         --install-uv)    UV_AUTO_INSTALL=1; shift ;;

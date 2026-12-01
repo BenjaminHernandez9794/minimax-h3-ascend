@@ -155,6 +155,8 @@ bash scripts/install_nodes.sh --list    # 可选名称与别名
 
 **MOSS-Image 三个昇腾适配工作流**（`workflows/MOSS-Image_Spectrum加速流_昇腾适配.json`、`MOSS-Image_动漫转真实流_昇腾适配.json`、`MOSS-Image_边界框控制生图流_昇腾适配.json`）：节点 `bash scripts/install_nodes.sh moss`（已含 `spectrummoss` Spectrum 加速、`essentials` 锐化、`layerstyle` 色阶），模型 `bash scripts/download_models.sh -l moss_image.txt --with paxsinica,anime2real`（Civitai 需 `CIVITAI_TOKEN`）。改动：`Model Attention Backend` 从 `comfy kitchen attention`（INT8 注意力，仅 N/A 卡）改为 `pytorch attention`；模型路径的 Windows 反斜杠改成 `/`，不用重选；边界框流里 TE_MAN 的版式节点（只发布 Windows `.pyd`，Linux 加载不了）换成官方原生 `Create Bounding Boxes` + `MOSS-Image Layout Prompt`，画布里预填了原版式，LLM 自动排版这一步没有了，框需手画。
 
+**MOSS 文生图**（`workflows/MOSS-Image_文生图_昇腾适配.json`）：节点 `bash scripts/install_nodes.sh mosst2i`，模型 `bash scripts/download_models.sh -l moss_image.txt --with bf16,vaefull,t2iloras`（Civitai 需 `CIVITAI_TOKEN`）。改动只有 4 处：主模型 / 文本编码器 / VAE 文件名改成清单里的名字（SFT bf16、qwen3.5_9b_int8_convrot、flux2-vae），风格选择器的 `krea2_397styles` 改成内置 `fooocus_styles`（原来就没选任何风格，出图不变；想用 397 风格把 Civitai「Ray Style Switching Extension」的 json 放进 `custom_nodes/ComfyUI-Easy-Use/styles/` 再选回来）。旁路节点全部保留。LoRA Loader 🆎「美学」组里「更多细节KOOK-Base-观澜」需要自己拷进 `models/loras/`，其余 4 个清单会下。
+
 **Qwen-Image 2.1 两个扩展工作流昇腾适配**（`workflows/Qwen-Image-2.1_图像编辑+生图流_昇腾适配.json`、`Qwen-Image-2.1_自定义skill+姿态+放大_昇腾适配.json`）：
 
 - 图像编辑+生图流：删除 `TESpeedQwenImage21`（tl2012tl，Windows `.pyd`，kitchen_int8 仅 N/A 卡）与 TE_MAN 提示词增强节点，模型直连 `QwenImage21Cache`→`KSampler`，路径反斜杠改 `/`。节点 `bash scripts/install_nodes.sh qwen21`。
@@ -310,7 +312,7 @@ git clone https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git
 │   └── ...
 ├── nodes/                      # 随仓库分发的自定义节点（Goohai-ImageLibrary-Comfyui）
 ├── model_lists/                # 模型下载清单（ascend.txt / nvidia.txt，格式见其 README）
-├── workflows/                  # 21 个工作流 JSON
+├── workflows/                  # 22 个工作流 JSON
 ├── assets/                     # 昇腾适配补丁 + 验证版节点 + 演示图
 ├── docs/
 │   ├── 出片操作手册.md
