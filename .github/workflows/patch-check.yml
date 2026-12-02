@@ -21,7 +21,7 @@ jobs:
           git clone --filter=blob:none https://github.com/Comfy-Org/ComfyUI.git comfy
           cd comfy
           case "${{ matrix.target }}" in
-            pinned)     ref=4fcb66254e833ef1f22a81f8bcdd033b57579618 ;;
+            pinned)     ref=4ff9e8438fef74e5953a852e9ce22b738f0c837a ;;
             latest-tag) ref=$(git tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1) ;;
             master)     ref=origin/master ;;
           esac
@@ -30,11 +30,11 @@ jobs:
       - name: git apply --check
         run: |
           cd comfy
-          if git apply --check ../assets/patches/comfyui-4fcb6625.patch; then
+          if git apply --check ../assets/patches/comfyui-4ff9e843.patch; then
             echo "✅ clean apply"
           else
             echo "::warning::patch no longer applies cleanly; trying 3-way"
-            git apply --3way ../assets/patches/comfyui-4fcb6625.patch || true
+            git apply --3way ../assets/patches/comfyui-4ff9e843.patch || true
             git diff --name-only --diff-filter=U
             exit 1
           fi

@@ -3,6 +3,13 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-02（ComfyUI 同步到 v0.47.0，新增 ModelMergeMiniMaxH3 节点）
+
+- ComfyUI-npu fork 新建分支 `ascend-npu-v0.47.0` = tag `v0.47.0`（`4ff9e843`）+ cherry-pick 三个昇腾补丁提交（H3 NPU 适配、RMSNorm/SQLite 修复、H3 视频 VAE 16px 残影修复）。只有一处冲突：`comfy_extras/nodes_minimax_h3.py` —— v0.47.0 上游新增了 `ModelMergeMiniMaxH3` 节点，正好落在补丁新增 `MiniMaxH3VAEDecodeParallel` 的同一位置；两者都保留，节点列表两项都登记。其余 27 个文件零冲突。
+- CPU 单测（torch 2.15 sandbox，`--cpu`，先 `enable_args_parsing()` 再 `pytest.main`）：**31 passed / 4 failed**，4 个失败全是 `torch.device("npu:0")` 这类需要真机 torch_npu 的用例，与 v0.46.x 基线一致，无回归。910B 真机未测。
+- `setup.sh`：`latest` 档切到 v0.47.0（`4ff9e843` + `ascend-npu-v0.47.0` + 新补丁 `assets/patches/comfyui-4ff9e843.patch`）；原 `latest`（v0.46.4）降为 `--profile v0.46.4` 回退档，其余 v0.46.0 / v0.45.5 / v0.44 / legacy 不变。离线补丁已在干净 `v0.47.0` worktree `git apply --check` 通过。
+- CI `patch-check.yml` 的 `pinned` ref 与补丁文件名同步到 v0.47.0；README 版本表、分支映射同步。
+
 ## 2026-12-01（新增 VOSR2 + SeedVR2 极速高清修复昇腾适配工作流）
 
 - `workflows/VOSR2+SeedVR2_极速高清修复_昇腾适配.json`：先 VOSR 2.0 一步 4 倍放大，再 SeedVR2 7B 一步精修。
