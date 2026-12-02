@@ -4,10 +4,13 @@
 #   bash scripts/download_models.sh -l vosr2_seedvr2.txt --dry-run
 #   bash scripts/download_models.sh -l vosr2_seedvr2.txt              # 约 14.6GB
 #
-# 先 VOSR 2.0 一步 4 倍放大（1.4B DiT + Qwen-Image 2D VAE），再 SeedVR2 7B 一步精修。
+# 先 VOSR 2.0 一步 4 倍放大（1.4B DiT + Qwen-Image 2D VAE + DINOv2-L 视觉编码器），再 SeedVR2 7B 一步精修。
 # VOSR2 文件放在 models/vosr2/VOSR2/ 下（节点只认这个目录结构）。
-# 第三块 DINOv2-L 视觉编码器（约 1.2GB）节点会在第一次运行时自己从 HF 下载并转成 safetensors，
-# 国内机器请在启动 ComfyUI 前 export HF_ENDPOINT=https://hf-mirror.com。
+# DINOv2-L（约 1.2GB）已在下方一并下好，不再需要节点首次运行时联网自动下载。
+# 节点读取的是 dinov2_vitl14.safetensors，而上游只有 .pth，所以下完要转换一次：
+#   COMFY_HOME=/path/to/ComfyUI <ComfyUI的python> scripts/convert_vosr2_dinov2.py
+# download_models.sh 会在下载后自动尝试转换；缺 torch/safetensors 时跳过，节点首次运行仍会自己转。
+# 国内机器请在下载与启动前 export HF_ENDPOINT=https://hf-mirror.com。
 #
 # 节点: bash scripts/install_nodes.sh vosr2sr
 #@default
@@ -16,6 +19,8 @@ CSWRY/VOSR:VOSR2/args.json                                      vosr2/VOSR2/
 CSWRY/VOSR:VOSR2/checkpoints/ema_model.safetensors              vosr2/VOSR2/checkpoints/
 CSWRY/VOSR:Qwen-Image-vae-2d/config.json                        vosr2/VOSR2/Qwen-Image-vae-2d/
 CSWRY/VOSR:Qwen-Image-vae-2d/diffusion_pytorch_model.safetensors  vosr2/VOSR2/Qwen-Image-vae-2d/
+# DINOv2-L 原始权重（.pth，约 1.2GB）；下载后由 convert_vosr2_dinov2.py 转成节点要的 safetensors
+CSWRY/VOSR:torch_cache/checkpoints/dinov2_vitl14_pretrain.pth   vosr2/VOSR2/
 # ---- SeedVR2（ComfyUI 内置节点）----
 Comfy-Org/SeedVR2:diffusion_models/seedvr2_7b_int8_convrot.safetensors   diffusion_models
 Comfy-Org/SeedVR2:vae/seedvr2_ema_vae_fp16.safetensors                   vae

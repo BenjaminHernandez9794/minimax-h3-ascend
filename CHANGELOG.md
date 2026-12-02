@@ -3,6 +3,11 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-02（VOSR2 的 DINOv2-L 预先下好，不再首次运行联网）
+- `model_lists/vosr2_seedvr2.txt` 新增 DINOv2-L 原始权重 `torch_cache/checkpoints/dinov2_vitl14_pretrain.pth`（约 1.2GB，清单总量 14.6→15.8GB），一次下全，不用节点首次运行再联网拉。
+- 新增 `scripts/convert_vosr2_dinov2.py`：把 `.pth` 就地转成节点真正读取的 `dinov2_vitl14.safetensors`（节点只用 safetensors，上游只有 .pth）。转换逻辑与节点的 `_convert_dinov2_pth_to_safetensors` 一致（优先 `comfy.utils.load_torch_file`，否则 `torch.load(weights_only=True)`；只留张量、置 contiguous、原子写出），转完默认删 `.pth` 省 1.2GB（`--keep-pth` 保留）。幂等：已有 safetensors 就跳过。
+- `scripts/download_models.sh` 下载后自动调用上面的转换（用 `$PYTHON` 或 `python3`，能 import torch/safetensors 才转）；缺 torch 时打印提示并跳过，此时 VOSR2 节点首次运行仍会自己下载转换（需 `HF_ENDPOINT` 镜像）。`--dry-run` 不触发转换。
+
 ## 2026-12-01（新增 VOSR2 + SeedVR2 极速高清修复昇腾适配工作流）
 - 修复 `scripts/dl_models.py` 下载非 LFS 小文本文件（`args.json`、`config.json` 等）报 `分段不完整 816/20` 的问题：HF 及其镜像给这类文件返回的 Content-Length 可能是压缩后长度或中转页长度，与实际 GET 到的字节数不符，分段+长度断言会误判。现在对没有 LFS 元数据（无 sha）且声明大小 ≤16MB 的文件改用单连接整文件下载，以实际返回字节为准（`SMALL_FILE_MAX_MB` 可调）。LFS 权重（有 sha）仍走原来的分段+校验+断点续传。VOSR2 的 args.json/config.json 正是这种情况。
 
