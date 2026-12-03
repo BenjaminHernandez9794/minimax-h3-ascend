@@ -7,6 +7,12 @@
 - `model_lists/vosr2_seedvr2.txt` 新增 DINOv2-L 原始权重 `torch_cache/checkpoints/dinov2_vitl14_pretrain.pth`（约 1.2GB，清单总量 14.6→15.8GB），一次下全，不用节点首次运行再联网拉。
 - 新增 `scripts/convert_vosr2_dinov2.py`：把 `.pth` 就地转成节点真正读取的 `dinov2_vitl14.safetensors`（节点只用 safetensors，上游只有 .pth）。转换逻辑与节点的 `_convert_dinov2_pth_to_safetensors` 一致（优先 `comfy.utils.load_torch_file`，否则 `torch.load(weights_only=True)`；只留张量、置 contiguous、原子写出），转完默认删 `.pth` 省 1.2GB（`--keep-pth` 保留）。幂等：已有 safetensors 就跳过。
 - `scripts/download_models.sh` 下载后自动调用上面的转换（用 `$PYTHON` 或 `python3`，能 import torch/safetensors 才转）；缺 torch 时打印提示并跳过，此时 VOSR2 节点首次运行仍会自己下载转换（需 `HF_ENDPOINT` 镜像）。`--dry-run` 不触发转换。
+## 2026-12-02（ComfyUI 同步到 v0.47.0，新增 ModelMergeMiniMaxH3 节点）
+
+- ComfyUI-npu fork 新建分支 `ascend-npu-v0.47.0` = tag `v0.47.0`（`4ff9e843`）+ cherry-pick 三个昇腾补丁提交（H3 NPU 适配、RMSNorm/SQLite 修复、H3 视频 VAE 16px 残影修复）。只有一处冲突：`comfy_extras/nodes_minimax_h3.py` —— v0.47.0 上游新增了 `ModelMergeMiniMaxH3` 节点，正好落在补丁新增 `MiniMaxH3VAEDecodeParallel` 的同一位置；两者都保留，节点列表两项都登记。其余 27 个文件零冲突。
+- CPU 单测（torch 2.15 sandbox，`--cpu`，先 `enable_args_parsing()` 再 `pytest.main`）：**31 passed / 4 failed**，4 个失败全是 `torch.device("npu:0")` 这类需要真机 torch_npu 的用例，与 v0.46.x 基线一致，无回归。910B 真机未测。
+- `setup.sh`：`latest` 档切到 v0.47.0（`4ff9e843` + `ascend-npu-v0.47.0` + 新补丁 `assets/patches/comfyui-4ff9e843.patch`）；原 `latest`（v0.46.4）降为 `--profile v0.46.4` 回退档，其余 v0.46.0 / v0.45.5 / v0.44 / legacy 不变。离线补丁已在干净 `v0.47.0` worktree `git apply --check` 通过。
+- CI `patch-check.yml` 的 `pinned` ref 与补丁文件名同步到 v0.47.0；README 版本表、分支映射同步。
 
 ## 2026-12-01（新增 VOSR2 + SeedVR2 极速高清修复昇腾适配工作流）
 - 修复 `scripts/dl_models.py` 下载非 LFS 小文本文件（`args.json`、`config.json` 等）报 `分段不完整 816/20` 的问题：HF 及其镜像给这类文件返回的 Content-Length 可能是压缩后长度或中转页长度，与实际 GET 到的字节数不符，分段+长度断言会误判。现在对没有 LFS 元数据（无 sha）且声明大小 ≤16MB 的文件改用单连接整文件下载，以实际返回字节为准（`SMALL_FILE_MAX_MB` 可调）。LFS 权重（有 sha）仍走原来的分段+校验+断点续传。VOSR2 的 args.json/config.json 正是这种情况。
