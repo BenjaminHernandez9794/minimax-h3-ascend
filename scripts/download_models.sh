@@ -16,14 +16,29 @@ COMFY_HOME="${COMFY_HOME:-/mnt/workspace/ComfyUI}"
 export COMFY_HOME
 
 ARGS=()
+DRY_RUN=0
 for a in "$@"; do
     case "$a" in
         --lowvram)
             echo "=== 低配档：精简版主模型（21GB）替代完整版（34GB），不下载 Ref2VA（21GB）与无审查文本编码器（26GB）==="
             ARGS+=(--without full,ref2va,heretic --with pruned) ;;
+        --dry-run|-n) DRY_RUN=1; ARGS+=("$a") ;;
         *) ARGS+=("$a") ;;
     esac
 done
 
 echo "模型将下载到: $COMFY_HOME/models"
-exec python3 "$REPO_DIR/scripts/dl_models.py" ${ARGS[@]+"${ARGS[@]}"}
+python3 "$REPO_DIR/scripts/dl_models.py" ${ARGS[@]+"${ARGS[@]}"}
+
+# 下载后把 VOSR2 的 DINOv2-L .pth 转成节点要的 safetensors（无则 no-op；缺 torch 时自动跳过）。
+# 用能 import torch 的 python；优先 $PYTHON，其次当前 python3。
+if [ "$DRY_RUN" = 0 ] && [ -f "$REPO_DIR/scripts/convert_vosr2_dinov2.py" ]; then
+    PY="${PYTHON:-python3}"
+    if "$PY" -c "import torch, safetensors" >/dev/null 2>&1; then
+        "$PY" "$REPO_DIR/scripts/convert_vosr2_dinov2.py" || true
+    elif [ -d "$COMFY_HOME/models/vosr2" ]; then
+        echo "[提示] 当前 python 无 torch，跳过 DINOv2 预转换；用 ComfyUI 的 python 运行："
+        echo "       COMFY_HOME=$COMFY_HOME <ComfyUI的python> $REPO_DIR/scripts/convert_vosr2_dinov2.py"
+        echo "       （不转也行，VOSR2 节点首次运行会自己转，但要联网）"
+    fi
+fi
