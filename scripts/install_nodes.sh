@@ -2,7 +2,7 @@
 # =============================================================
 # 安装额外的 ComfyUI 自定义节点（克隆/更新 + 装依赖，不会动预装的 torch / torch_npu）
 # 用法: bash scripts/install_nodes.sh [--gh-proxy URL] [--no-install-uv] [--list] <名称|别名|GitHub 地址> ...
-#   名称: goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes（可用逗号分隔）
+#   名称: goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes ausboss kisr（可用逗号分隔）
 #         t8     = T8 提示词增强（Qwen Image 2.1 / MiniMax-H3，可接 OpenAI 兼容 API）
 #         t8cache = T8 Qwen-Image 2.1 加速（Block Cache / Spectrum / Sage；Sage 只在 CUDA 上生效，NPU 上自动走原生注意力）
 #         derfuu = Derfuu ModdedNodes（DF_Text_Box 等文本/数值小节点）
@@ -35,6 +35,12 @@
 #                       （MOSS 文生图工作流 workflows/MOSS-Image_文生图_昇腾适配.json；旁路的反推组另需 llamate）
 #         vosr2       = ComfyUI-VOSR2（ylchen333，VOSR 2.0 一步超分，纯 PyTorch；模型 download_models.sh -l vosr2_seedvr2.txt）
 #         vosr2sr     = goohai,easyuse,layerstyle,vosr2,npumon（VOSR2+SeedVR2 极速高清修复工作流；SeedVR2 用 ComfyUI 内置节点）
+#         ausboss     = ComfyUI-AusBoss（ausboss，Workflow Note / Switches / Text / LoRA Loader / Save Image 等，纯 Python 无额外依赖）
+#         kisr        = Comfyui-Kandinsky-ImageSR-2.0-T8（T8mars，Kandinsky ImageSR 2.0 ×1 修复 / ×2 ×4 超分；上游只认 CUDA，
+#                       安装后自动打本仓库 assets/patches/nodes/kandinsky-imagesr-2.0-t8-npu.patch 让它跑在 NPU 上（eager SDPA，单卡）；
+#                       依赖 diffusers>=0.41、transformers>=5.20，会升级环境里的 transformers；模型 download_models.sh --with kisr）
+#         qwen21sheet = ausboss,npumon（Qwen-Image 2.1 角色设定图工作流 workflows/Qwen-Image-2.1*_角色设定图_昇腾适配.json；
+#                       模型 download_models.sh -l qwen_image_2.1_charsheet.txt）
 #   也可直接写 https://github.com/<作者>/<仓库>
 #   --no-install-uv 没有 uv 时不自动安装、直接用 pip
 #   环境变量: COMFY_HOME（默认取 setup.sh 记下的目录，否则 /mnt/workspace/ComfyUI）、PIP_MIRROR、GH_PROXY、UV_AUTO_INSTALL、USE_UV
@@ -71,16 +77,19 @@ declare -A NODE_URL=(
     [wasns]=https://github.com/WASasquatch/was-node-suite-comfyui.git
     [pysssss]=https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git
     [vosr2]=https://github.com/ylchen333/ComfyUI-VOSR2.git
+    [ausboss]=https://github.com/ausboss/ComfyUI-AusBoss.git
+    [kisr]=https://github.com/T8mars/Comfyui-Kandinsky-ImageSR-2.0-T8.git
 )
 declare -A NODE_ALIAS=(
     [qwen21]="goohai goohaipe rgthree layerstyle t8 encpng fisherpose npumon"
-    [qwen21-full]="goohai goohaipe qwenpe rgthree layerstyle t8 encpng fisherpose npumon easyuse comfyroll t8cache derfuu ghil gguf"
+    [qwen21-full]="goohai goohaipe qwenpe rgthree layerstyle t8 encpng fisherpose npumon easyuse comfyroll t8cache derfuu ghil gguf kisr"
     [moss]="rgthree easyuse npumon spectrummoss essentials layerstyle"
-    [moss-full]="rgthree easyuse npumon spectrummoss essentials layerstyle seedvr2"
+    [moss-full]="rgthree easyuse npumon spectrummoss essentials layerstyle seedvr2 kisr"
     [h3remix]="feihou feihoutools kjnodes"
     [qwen21ext]="rgthree easyuse llamate cnaux npumon"
     [mosst2i]="goohai rgthree easyuse kjnodes layerstyle essentials zzm wasns pysssss npumon"
     [vosr2sr]="goohai easyuse layerstyle vosr2 npumon"
+    [qwen21sheet]="ausboss npumon"
 )
 
 ITEMS=()
@@ -89,8 +98,8 @@ while [ $# -gt 0 ]; do
         --gh-proxy)   GH_PROXY="${2:?--gh-proxy 需要一个地址}"; shift 2 ;;
         --gh-proxy=*) GH_PROXY="${1#*=}"; shift ;;
         --list)
-            for k in goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes spectrummoss essentials llamate cnaux zzm wasns pysssss vosr2; do printf '  %-11s %s\n' "$k" "${NODE_URL[$k]}"; done
-            for k in qwen21 qwen21-full qwen21ext moss moss-full mosst2i vosr2sr h3remix; do printf '  %-11s = %s\n' "$k" "${NODE_ALIAS[$k]}"; done
+            for k in goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes spectrummoss essentials llamate cnaux zzm wasns pysssss vosr2 ausboss kisr; do printf '  %-11s %s\n' "$k" "${NODE_URL[$k]}"; done
+            for k in qwen21 qwen21-full qwen21ext moss moss-full mosst2i vosr2sr qwen21sheet h3remix; do printf '  %-11s = %s\n' "$k" "${NODE_ALIAS[$k]}"; done
             exit 0 ;;
         --no-install-uv) UV_AUTO_INSTALL=0; shift ;;
         --install-uv)    UV_AUTO_INSTALL=1; shift ;;
@@ -149,6 +158,10 @@ PIP=(pip_install --prefer-binary --timeout 60 --retries 3 -i "$PIP_MIRROR" -c "$
 
 FAILED=()
 NEED_XIMGPROC=0
+# 克隆/更新后要打的昇腾补丁（节点目录名 → 本仓库补丁）。更新前先撤掉补丁再 pull，避免 --ff-only 因本地改动失败
+declare -A NODE_PATCH=(
+    [Comfyui-Kandinsky-ImageSR-2.0-T8]=assets/patches/nodes/kandinsky-imagesr-2.0-t8-npu.patch
+)
 for url in "${URLS[@]}"; do
     name=$(basename "$url" .git)
     dir="$NODES_DIR/$name"
@@ -175,6 +188,10 @@ for url in "${URLS[@]}"; do
         continue
     fi
     src=$(fetch_url "$url")
+    npatch="${NODE_PATCH[$name]:-}"
+    if [ -n "$npatch" ] && [ -d "$dir/.git" ] && git -C "$dir" apply --reverse --check "$REPO_DIR/$npatch" >/dev/null 2>&1; then
+        git -C "$dir" apply --reverse "$REPO_DIR/$npatch"   # 先撤掉旧补丁，下面 pull 后再打
+    fi
     if [ -d "$dir/.git" ]; then
         git -C "$dir" remote set-url origin "$src"
         if git -C "$dir" pull -q --ff-only; then echo "已更新: $(git -C "$dir" log --oneline -1)"
@@ -188,6 +205,15 @@ for url in "${URLS[@]}"; do
         echo "已安装: $(git -C "$dir" log --oneline -1)"
     fi
     [ "$name" = ComfyUI_LayerStyle ] && NEED_XIMGPROC=1
+    if [ -n "$npatch" ]; then
+        if git -C "$dir" apply --check "$REPO_DIR/$npatch" >/dev/null 2>&1; then
+            git -C "$dir" apply "$REPO_DIR/$npatch" && echo "已打昇腾补丁: $npatch"
+        elif git -C "$dir" apply --reverse --check "$REPO_DIR/$npatch" >/dev/null 2>&1; then
+            echo "昇腾补丁已在: $npatch"
+        else
+            echo "!! $name 上游代码变了，昇腾补丁 $npatch 打不上；节点在 NPU 上会报「requires NVIDIA CUDA」"; FAILED+=("$name(NPU补丁)")
+        fi
+    fi
     if [ -f "$dir/requirements.txt" ]; then
         # torch 系列不装（会破坏 torch_npu 配套）；opencv 统一在下面处理（多个变体同时装会互相覆盖 cv2）；
         # dlib 在 aarch64 没有轮子要现场编译，孤海只有人脸类节点用它，跳过

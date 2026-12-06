@@ -3,6 +3,14 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-06（Qwen-Image 2.1 角色设定图昇腾适配 + Kandinsky ImageSR 2.0 节点）
+- 新增 `workflows/Qwen-Image-2.1_角色设定图_昇腾适配.json`、`workflows/Qwen-Image-2.1-Turbo_角色设定图_昇腾适配.json`：AusBoss「Qwen Image 2.1 Character Sheet」v1.1 常规版 / Turbo 版（Civitai 3036114）。一张照片出四视角，可加头部特写 / 四种表情、SeedVR2 2x、逐视角重绘。全是 ComfyUI 内置节点 + ComfyUI-AusBoss 纯 Python 节点，模型都是 INT8 ConvRot，节点和连线未改，旁路节点（两版各 16 个，含子图内）原样保留；只在说明卡末尾加了昇腾段落。
+- 新模型清单 `model_lists/qwen_image_2.1_charsheet.txt`：默认常规 UNet + Qwen3-VL TE + VAE（约 17.3GB），标签 `turbo` / `fast`（Viggle Turbo LoRA v0.3）/ `seedvr2`（3B INT8 + EMA VAE）/ `heretic`（FP8 去审查 TE，910B 不建议）/ `kisr`。
+- `install_nodes.sh` 新增 `ausboss`（ausboss/ComfyUI-AusBoss）、`kisr`（T8mars/Comfyui-Kandinsky-ImageSR-2.0-T8）和别名 `qwen21sheet`；`kisr` 加进 `qwen21-full`、`moss-full`。
+- 新增节点补丁机制 `NODE_PATCH`：克隆/更新后自动打 `assets/patches/nodes/<补丁>`，更新前先撤补丁避免 `pull --ff-only` 失败，打不上时报错进失败列表。首个补丁 `kandinsky-imagesr-2.0-t8-npu.patch`（基于 T8 v1.2.0 `38be2f8`）：放行 `npu` 设备、NPU BF16 autocast、NPU 下强制 eager SDPA / 不编译 / 单卡、FP8(TorchAO) 在 NPU 上明确报错、NPU OOM 一并捕获。
+- `moss_image.txt`、`qwen_image_2.1_turbo.txt`、`qwen_image_2.1_outfit.txt` 加 `kisr` 标签：`t8star/Kandinsky-ImageSR-2.0-Comfy` 的 BF16 ×1/×2/×4 单体（约 8.1GB，`diffusion_models/`）。所有新链接已 dry-run 验证。
+- 注意：Kandinsky 节点依赖 `diffusers>=0.41`、`transformers>=5.20,<6`，会升级环境中的 transformers。两项均未在 910B 实测。
+
 ## 2026-12-02（VOSR2 的 DINOv2-L 预先下好，不再首次运行联网）
 - `model_lists/vosr2_seedvr2.txt` 新增 DINOv2-L 原始权重 `torch_cache/checkpoints/dinov2_vitl14_pretrain.pth`（约 1.2GB，清单总量 14.6→15.8GB），一次下全，不用节点首次运行再联网拉。
 - 新增 `scripts/convert_vosr2_dinov2.py`：把 `.pth` 就地转成节点真正读取的 `dinov2_vitl14.safetensors`（节点只用 safetensors，上游只有 .pth）。转换逻辑与节点的 `_convert_dinov2_pth_to_safetensors` 一致（优先 `comfy.utils.load_torch_file`，否则 `torch.load(weights_only=True)`；只留张量、置 contiguous、原子写出），转完默认删 `.pth` 省 1.2GB（`--keep-pth` 保留）。幂等：已有 safetensors 就跳过。

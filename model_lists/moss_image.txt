@@ -18,6 +18,8 @@
 #   turbo8    MOSS-Image-SFT 8 步蒸馏 LoRA（旁路的加速组，LoraLoaderModelOnly 用）                约 1.19GB
 #   mix       Moody-Moss-Mix V1 25步/CFG3 INT8（工作流里的 moodyMossMix_v2025STEPSCFG3，Civitai）    约 5.09GB
 #   seedvr2   SeedVR2 7B 超分（UNET + VAE，旁路的放大组）                                         约 8.83GB
+#   kisr      Kandinsky ImageSR 2.0 BF16 ×1/×2/×4 单体（T8mars/Comfyui-Kandinsky-ImageSR-2.0-T8 节点，install_nodes.sh kisr；
+#             原尺寸修复 ×1 或超分 ×2/×4，放 diffusion_models 根目录，昇腾上走仓库自带 NPU 补丁）     约 8.1GB
 #
 # Moss 特调模型（Civitai，均为 INT8，放 diffusion_models/Moss_image/，文件名按整合包命名）:
 #   dirty      Dirty MOSS：自然随拍写实           er_sde + simple  CFG 3  25 步          约 5.41GB
@@ -94,3 +96,6 @@ civitai:3413455@3305958   loras/Moss/Moss_电影胶片TJFilmMoss_V1.safetensors 
 civitai:3418563@3312049   loras/Moss/Moss_梦幻风格feverdream-epoch-07.safetensors               t2iloras
 civitai:3424873@3319574   loras/Moss/Moss_逆光(余晖)Afterlight_v1.safetensors                    t2iloras
 civitai:3429909@3325616   loras/Moss/Moss_midjourneystyle-moss-image-sft-epoch-10.safetensors   t2iloras
+
+# ---- Kandinsky ImageSR 2.0（T8 节点「Kandinsky ImageSR 2.0 Upscale」用；--with kisr）----
+t8star/Kandinsky-ImageSR-2.0-Comfy:Kandinsky-ImageSR-2.0-BF16-x1x2x4-single.safetensors   diffusion_models   kisr

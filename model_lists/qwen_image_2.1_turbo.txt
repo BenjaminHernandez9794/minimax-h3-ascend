@@ -12,6 +12,8 @@
 #   bfs       Power Lora Loader 里默认关闭的换头 / 换身 LoRA（Alissonerdx/BFS）         约 0.5GB
 #   pe_gguf   孤海 QwenImagePromptOptimizer 节点的 GGUF 模型（需 llama-cpp-python，
 #             昇腾上只能跑 CPU，不建议；工作流里该节点默认是旁路状态）                  约 13.5GB
+#   kisr      Kandinsky ImageSR 2.0 BF16 ×1/×2/×4 单体（T8mars/Comfyui-Kandinsky-ImageSR-2.0-T8 节点，install_nodes.sh kisr；
+#             原尺寸修复 ×1 或超分 ×2/×4，放 diffusion_models 根目录，昇腾上走仓库自带 NPU 补丁）     约 8.1GB
 #
 #   注：提示词优化相关的 pe / pe_gguf 模型已在下方注释掉，默认不下载。
 #       如需启用，去掉对应行前的 # 即可（pe 走原生 TextGenerate，pe_gguf 昇腾上仅 CPU）。
@@ -46,3 +48,6 @@ Alissonerdx/BFS-Best-Face-Swap:bfs_body_swap_v1.0_qwen_2.1.safetensors loras/Qwe
 # prithivMLmods/Qwen-Image-2.1-PE-T2I-GGUF:Qwen-Image-2.1-PE-T2I.Q5_K_S.gguf        LLM  pe_gguf
 # prithivMLmods/Qwen-Image-2.1-PE-I2I-GGUF:Qwen-Image-2.1-PE-I2I.Q5_K_S.gguf        LLM  pe_gguf
 # prithivMLmods/Qwen-Image-2.1-PE-I2I-GGUF:Qwen-Image-2.1-PE-I2I.mmproj-bf16.gguf   LLM  pe_gguf
+
+# ---- Kandinsky ImageSR 2.0（T8 节点「Kandinsky ImageSR 2.0 Upscale」用；--with kisr）----
+t8star/Kandinsky-ImageSR-2.0-Comfy:Kandinsky-ImageSR-2.0-BF16-x1x2x4-single.safetensors   diffusion_models   kisr
