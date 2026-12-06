@@ -1,0 +1,48 @@
+# Qwen-Image 2.1 角色设定图（一张照片 → 正面 / 3/4 侧 / 侧面 / 背面四视角，可加四个头部特写或四种表情）
+# 来源工作流: AusBoss「Qwen Image 2.1 Character Sheet」v1.1 与 v1.1 Turbo（https://civitai.com/models/3036114）
+# 昇腾版: workflows/Qwen-Image-2.1_角色设定图_昇腾适配.json、workflows/Qwen-Image-2.1-Turbo_角色设定图_昇腾适配.json
+#
+# 用法:
+#   bash scripts/download_models.sh -l qwen_image_2.1_charsheet.txt --dry-run            # 先看清单与大小
+#   bash scripts/download_models.sh -l qwen_image_2.1_charsheet.txt                      # 常规版，约 17.3GB
+#   bash scripts/download_models.sh -l qwen_image_2.1_charsheet.txt --with turbo         # 再加 Turbo 版 UNet（Turbo 工作流用）
+#   bash scripts/download_models.sh -l qwen_image_2.1_charsheet.txt --with fast,seedvr2  # 「Fast」与「Upscale 2x」开关用到的模型
+#
+# 标签:
+#   (无标签)  必需：Qwen-Image 2.1 INT8 UNet（常规版，非 Turbo）、Qwen3-VL 文本编码器、VAE   约 17.3GB
+#   turbo     Qwen-Image 2.1 Turbo INT8 UNet（Turbo 版工作流，8 步）                          约 7.3GB
+#   fast      Viggle Turbo LoRA v0.3（常规版「Fast」开关，6 步；LoRA Loader 里默认关闭）        约 0.7GB
+#   seedvr2   SeedVR2 3B INT8 + EMA VAE（「Upscale 2x」开关）                                   约 4.0GB
+#   heretic   去审查版 Qwen3-VL 8B 文本编码器（社区，FP8 e4m3fn；910B 无 FP8 硬件会按 BF16 反量化，
+#             更慢更占内存，不建议，默认不下）                                                约 10.0GB
+#   kisr      Kandinsky ImageSR 2.0 BF16 ×1/×2/×4 单体（T8 节点 install_nodes.sh kisr，可做原尺寸修复/超分） 约 8.1GB
+#
+# 工作流的 UNet / LoRA 都在根目录（工作流里没有子目录），与 qwen_image_2.1_outfit.txt 的常规 UNet、
+# qwen_image_2.1_turbo.txt 的 TE / VAE 是同一文件；已下载过会自动跳过（Turbo 清单的 UNet 在 diffusion_models/Qwen/ 下，
+# 这里按工作流放根目录）。
+#
+# 工作流还需要这些自定义节点: bash scripts/install_nodes.sh qwen21sheet（ausboss/ComfyUI-AusBoss + NPU 监控）
+#   其余（TextEncodeQwenImage21、SeedVR2*、ComfySwitchNode、RegexReplace、ImageStitch…）都是 ComfyUI 内置节点。
+
+#@default
+
+# ---- 必需（常规版）----
+Comfy-Org/Qwen-Image-2.1:diffusion_models/qwen_image_2.1_int8_convrot.safetensors      diffusion_models
+Comfy-Org/Qwen-Image-2.1:text_encoders/qwen3vl_8b_int8_convrot.safetensors             text_encoders
+Comfy-Org/Qwen-Image-2.1:vae/qwen_image_2.1_vae_bf16.safetensors                       vae
+
+# ---- Turbo 版 UNet ----
+Comfy-Org/Qwen-Image-2.1:diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors   diffusion_models   turbo
+
+# ---- Fast：Viggle Turbo LoRA（Qwen Research License，研究用途）----
+Viggle/Qwen-Image-2.1-viggle-turbo:Qwen-Image-2.1-viggle-turbo-v0.3-6step-lora-r128.safetensors   loras   fast
+
+# ---- Upscale 2x：SeedVR2 3B ----
+Comfy-Org/SeedVR2:diffusion_models/seedvr2_3b_int8_convrot.safetensors   diffusion_models   seedvr2
+Comfy-Org/SeedVR2:vae/seedvr2_ema_vae_fp16.safetensors                   vae                seedvr2
+
+# ---- 可选：去审查文本编码器（FP8）----
+DreamFast/Qwen3-VL-8B-Heretic-1.3.0:comfyui/qwen3-vl-8b-heretic-1.3.0_fp8_e4m3fn.safetensors   text_encoders   heretic
+
+# ---- Kandinsky ImageSR 2.0（T8 节点用，放 diffusion_models 根目录）----
+t8star/Kandinsky-ImageSR-2.0-Comfy:Kandinsky-ImageSR-2.0-BF16-x1x2x4-single.safetensors   diffusion_models   kisr

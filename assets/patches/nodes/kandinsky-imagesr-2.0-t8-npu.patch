@@ -1,0 +1,112 @@
+diff --git a/_upstream/baked_transformer.py b/_upstream/baked_transformer.py
+index 6d6571c..d5fa103 100644
+--- a/_upstream/baked_transformer.py
++++ b/_upstream/baked_transformer.py
+@@ -188,12 +188,12 @@ class KandinskyImageSRBakedTransformer3DModel(ModelMixin, ConfigMixin):
+         if self.config.baked_visual_modulation:
+             device_type = hidden_states.device.type
+             if (
+-                device_type not in ("cpu", "cuda", "mps")
++                device_type not in ("cpu", "cuda", "mps", "npu")
+                 or hidden_states.dtype != torch.bfloat16
+                 or not torch.is_autocast_enabled(device_type)
+                 or torch.get_autocast_dtype(device_type) != torch.bfloat16
+             ):
+-                raise ValueError("The baked modulation bundle requires BF16 autocast on CPU, CUDA, or MPS")
++                raise ValueError("The baked modulation bundle requires BF16 autocast on CPU, CUDA, NPU, or MPS")
+             if hidden_states.shape[0] != 1:
+                 raise ValueError("The baked modulation bundle requires one tile per transformer call")
+         # The tiled pipeline resolves its scalar timestep on the host once.
+diff --git a/_upstream/pipeline.py b/_upstream/pipeline.py
+index 9f93e9a..be2193f 100644
+--- a/_upstream/pipeline.py
++++ b/_upstream/pipeline.py
+@@ -146,7 +146,7 @@ class KandinskyImageSRPipeline(DiffusionPipeline):
+     def _autocast(self, device: torch.device, dtype: torch.dtype) -> Any:
+         if device.type == "cpu" and dtype == torch.bfloat16:
+             return torch.autocast(device_type="cpu", dtype=dtype)
+-        if device.type in ("cuda", "mps") and dtype in (torch.float16, torch.bfloat16):
++        if device.type in ("cuda", "mps", "npu") and dtype in (torch.float16, torch.bfloat16):
+             return torch.autocast(device_type=device.type, dtype=dtype)
+         return nullcontext()
+ 
+diff --git a/nodes.py b/nodes.py
+index 11a3b7a..709e2bc 100644
+--- a/nodes.py
++++ b/nodes.py
+@@ -119,8 +119,11 @@ class KandinskyImageSR2Upscale:
+         if transformer_weights != NO_OVERRIDE and quant is None:
+             raise FileNotFoundError(f"Put the official quantized transformer in diffusion_models/{QUANT_DIR}.")
+         device = torch.device(mm.get_torch_device())
+-        if device.type != "cuda" or torch.version.hip is not None:
+-            raise RuntimeError("Kandinsky ImageSR 2.0 currently requires NVIDIA CUDA with native BF16 support.")
++        if device.type not in ("cuda", "npu") or torch.version.hip is not None:
++            raise RuntimeError("Kandinsky ImageSR 2.0 currently requires NVIDIA CUDA or Ascend NPU with native BF16 support.")
++        if device.type == "npu" and (compile_mode != "off" or attention == "flash" or secondary_device != NO_OVERRIDE):
++            # Ascend NPU: eager PyTorch SDPA on one device only (no Inductor/Triton, no flash-attn, no dual GPU).
++            compile_mode, attention, secondary_device = "off", "native", NO_OVERRIDE
+         progress = ProgressBar(image.shape[0])
+         try:
+             result = RUNTIME.upscale(
+@@ -129,7 +132,7 @@ class KandinskyImageSR2Upscale:
+                 after_image=lambda: progress.update(1), transformer_weights=quant, compile_mode=compile_mode,
+                 attention=attention, secondary_device=None if secondary_device == NO_OVERRIDE else secondary_device,
+             )
+-        except torch.cuda.OutOfMemoryError as exc:
++        except (torch.cuda.OutOfMemoryError, *((torch.npu.OutOfMemoryError,) if hasattr(torch, "npu") and hasattr(torch.npu, "OutOfMemoryError") else ())) as exc:
+             raise RuntimeError(
+                 "ImageSR 2.0 ran out of CUDA memory. Turn off the second GPU and use low_vram, "
+                 "free other GPU allocations, or try a smaller image (the stitching canvas grows with output size)."
+diff --git a/runtime.py b/runtime.py
+index 6ecd2ff..a35d8dd 100644
+--- a/runtime.py
++++ b/runtime.py
+@@ -120,7 +120,21 @@ def _validate_factor(factor, factors):
+         raise ValueError(f"This model only supports {available}. For x1 choose the newer x1/x2/x4 checkpoint.")
+ 
+ 
++def _npu_device(device):
++    import torch_npu  # noqa: F401  (registers torch.npu)
++
++    count = torch.npu.device_count()
++    if count == 0:
++        raise RuntimeError("No Ascend NPU is visible.")
++    index = torch.npu.current_device() if device.index is None else device.index
++    if not 0 <= index < count:
++        raise ValueError(f"NPU device {index} is not visible (found {count} NPU device(s)).")
++    return torch.device("npu", index)
++
++
+ def _cuda_device(device):
++    if device.type == "npu":
++        return _npu_device(device)
+     count = torch.cuda.device_count()
+     if torch.version.hip is not None or device.type != "cuda" or count == 0:
+         raise RuntimeError("Select NVIDIA CUDA with native BF16 support, or use the standalone CLI with --device cpu.")
+@@ -149,6 +163,12 @@ def _validate_execution(device, secondary_device, memory_mode, compile_mode, att
+     if COMPILE_OPTIONS[compile_mode][3] and memory_mode != "full_gpu":
+         raise ValueError("DiT compilation requires full_gpu; VAE-only compilation can use low_vram.")
+     device = _cuda_device(device)
++    if device.type == "npu":
++        if secondary_device is not None or compile_mode != "off" or attention == "flash":
++            raise ValueError("Ascend NPU runs eager PyTorch SDPA on one device: use compile_mode=off, attention=native and no second device.")
++        if transformer_weights is not None and transformer_weights.is_dir():
++            raise RuntimeError("TorchAO FP8 needs NVIDIA compute capability 8.9+; it is not available on Ascend NPU.")
++        return device, None
+     if secondary_device is not None:
+         secondary_device = _cuda_device(torch.device(secondary_device))
+         if secondary_device == device:
+@@ -255,7 +275,12 @@ class PipelineRuntime:
+                     if self._replica is not None:
+                         restore.callback(self._replica.to, "cpu")
+                         self._replica.to(secondary_device)
+-                    device_context = torch.cuda.device(device) if device.type == "cuda" else nullcontext()
++                    if device.type == "cuda":
++                        device_context = torch.cuda.device(device)
++                    elif device.type == "npu":
++                        device_context = torch.npu.device(device)
++                    else:
++                        device_context = nullcontext()
+                     # Python dispatch modes are bypassed in inference_mode on some PyTorch builds.
+                     with device_context, torch.inference_mode(not fp8 and not cpu_compat):
+                         return upscale_batch(

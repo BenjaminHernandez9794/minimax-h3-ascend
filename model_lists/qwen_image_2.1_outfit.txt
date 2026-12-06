@@ -13,6 +13,8 @@
 #             工作流默认开启，直接跑在 NPU 上，不需要 llama-cpp-python / GGUF。
 #             配合 benjiyaya/ComfyUI-Qwen-Image-2.1-Prompt-Enhancer 的 QwenImage21_EditPromptRewrite 节点。
 #   pe_t2i    纯文生图用的 PE-T2I 文本编码器（int8_convrot）约 9.5GB，默认不下，做文生图再 --with pe_t2i
+#   kisr      Kandinsky ImageSR 2.0 BF16 ×1/×2/×4 单体（T8mars/Comfyui-Kandinsky-ImageSR-2.0-T8 节点，install_nodes.sh kisr；
+#             原尺寸修复 ×1 或超分 ×2/×4，放 diffusion_models 根目录，昇腾上走仓库自带 NPU 补丁）     约 8.1GB
 #
 # 与 Turbo 清单的区别：UNet 是 qwen_image_2.1_int8_convrot.safetensors（不是 turbo），放在 diffusion_models 根目录；
 # 不用 LoRA。文本编码器 / VAE 与 qwen_image_2.1_turbo.txt 相同，已下载过会自动跳过。
@@ -36,3 +38,6 @@ Comfy-Org/Qwen-Image-2.1:vae/qwen_image_2.1_vae_bf16.safetensors                
 # 工作流用图生图(I2I)版；想做纯文生图再加 pe_t2i。CLIPLoader 里 type 选 qwen_image。
 Comfy-Org/Qwen-Image-2.1:text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors   text_encoders  pe
 Comfy-Org/Qwen-Image-2.1:text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors   text_encoders  pe_t2i
+
+# ---- Kandinsky ImageSR 2.0（T8 节点「Kandinsky ImageSR 2.0 Upscale」用；--with kisr）----
+t8star/Kandinsky-ImageSR-2.0-Comfy:Kandinsky-ImageSR-2.0-BF16-x1x2x4-single.safetensors   diffusion_models   kisr
