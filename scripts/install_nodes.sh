@@ -158,6 +158,52 @@ PIP=(pip_install --prefer-binary --timeout 60 --retries 3 -i "$PIP_MIRROR" -c "$
 
 FAILED=()
 NEED_XIMGPROC=0
+
+# --- kisr（Kandinsky ImageSR 2.0）预检：它要 transformers>=5.20、diffusers>=0.41、huggingface-hub>=1.32,<2、numpy>=1.26，
+# 会把整个环境的 transformers 从 4.x 升到 5.x。先做三件事，避免把其它节点弄挂：
+#   1) torch < 2.6 时 transformers 5 会把 torch 当成「没装」（LayerStyle / FeiHou 等加载模型的节点全失效）→ 跳过 kisr
+#   2) 上面的约束文件锁着 numpy，numpy < 1.26 时 kisr 依赖解析不过 → 先单独升到 numpy>=1.26,<2，再重生成约束
+#   3) 要从 transformers 4.x 升 5.x 时先备份 pip freeze，出问题可一键还原
+KISR_NAME=Comfyui-Kandinsky-ImageSR-2.0-T8
+KISR_SEL=0
+for u in "${URLS[@]}"; do [ "$(basename "$u" .git)" = "$KISR_NAME" ] && KISR_SEL=1; done
+KISR_BACKUP=""
+if [ "$KISR_SEL" = 1 ]; then
+    KISR_TV=$(python3 -c "import torch; print(torch.__version__.split('+')[0])" 2>/dev/null || echo "")
+    if [ -z "$KISR_TV" ] || ! python3 - "$KISR_TV" <<'PY'
+import sys
+v = [int(x) for x in sys.argv[1].split(".")[:2] if x.isdigit()]
+sys.exit(0 if v >= [2, 6] else 1)
+PY
+    then
+        echo "!! kisr 需要 torch>=2.6（当前: ${KISR_TV:-未安装}），transformers 5 遇到更低的 torch 会当它不存在，跳过 kisr。"
+        echo "   可先 bash setup.sh --torch 2.7 换 torch，再重跑本脚本"
+        NEW_URLS=(); for u in "${URLS[@]}"; do [ "$(basename "$u" .git)" = "$KISR_NAME" ] || NEW_URLS+=("$u"); done
+        URLS=(${NEW_URLS[@]+"${NEW_URLS[@]}"}); FAILED+=("kisr(torch<2.6)"); KISR_SEL=0
+    fi
+fi
+if [ "$KISR_SEL" = 1 ]; then
+    NP_VER=$(python3 -c "import numpy; print(numpy.__version__)" 2>/dev/null || echo "")
+    if [ -n "$NP_VER" ] && ! python3 - "$NP_VER" <<'PY'
+import sys
+v = [int(x) for x in sys.argv[1].split(".")[:2] if x.isdigit()]
+sys.exit(0 if v >= [1, 26] else 1)
+PY
+    then
+        echo "kisr 需要 numpy>=1.26（当前 $NP_VER），先单独升级（不跨 2.x，避免牵动 mediapipe 等）"
+        grep -v -i '^numpy==' "$CONSTRAINTS" > "$CONSTRAINTS.tmp" || true
+        if pip_install --prefer-binary --timeout 60 --retries 3 -i "$PIP_MIRROR" -c "$CONSTRAINTS.tmp" "numpy>=1.26,<2"; then
+            python3 -m pip list --format=freeze 2>/dev/null | grep -i -E '^(torch|torch[-_]npu|torchvision|numpy)==' > "$CONSTRAINTS" || true
+        else
+            echo "!! numpy 升级失败，kisr 依赖可能装不上"
+        fi
+        rm -f "$CONSTRAINTS.tmp"
+    fi
+    if ! python3 -c "import transformers, sys; sys.exit(0 if int(transformers.__version__.split('.')[0]) >= 5 else 1)" 2>/dev/null; then
+        KISR_BACKUP="$COMFY_HOME/pip_freeze_before_kisr_$(date +%Y%m%d_%H%M%S).txt"
+        python3 -m pip freeze 2>/dev/null > "$KISR_BACKUP" && echo "transformers 将从 4.x 升到 5.x，已备份当前环境: $KISR_BACKUP"
+    fi
+fi
 # 克隆/更新后要打的昇腾补丁（节点目录名 → 本仓库补丁）。更新前先撤掉补丁再 pull，避免 --ff-only 因本地改动失败
 declare -A NODE_PATCH=(
     [Comfyui-Kandinsky-ImageSR-2.0-T8]=assets/patches/nodes/kandinsky-imagesr-2.0-t8-npu.patch
@@ -289,6 +335,57 @@ if [ -d "$LLAMATE_DIR" ]; then
     if ! python3 -c "import llama_cpp" 2>/dev/null; then
         echo "提示: comfyUI-llama-TE 需要 llama-cpp-python（昇腾 aarch64 无官方 wheel）。请执行:"
         echo "      PYTHON=<ComfyUI的python> bash scripts/install_llama_cpp.sh"
+    fi
+fi
+
+# --- kisr 装完后的兼容处理与自检 ---
+# peft 0.17.x 与 transformers 5 不兼容（import 时报 cannot import name 'HybridCache'），SeedVR2 / Easy-Use 会加载失败；
+# kisr 本身不依赖 peft，pip 不会主动升它，所以只要环境里是 transformers 5 且 peft < 0.18 就补升一次
+if [ -d "$NODES_DIR/$KISR_NAME" ] || [ "$KISR_SEL" = 1 ]; then
+    if python3 -c "import transformers, sys; sys.exit(0 if int(transformers.__version__.split('.')[0]) >= 5 else 1)" 2>/dev/null; then
+        PEFT_VER=$(python3 -c "from importlib.metadata import version; print(version('peft'))" 2>/dev/null || echo "")
+        if [ -n "$PEFT_VER" ] && ! python3 - "$PEFT_VER" <<'PY'
+import sys
+v = [int(x) for x in sys.argv[1].split(".")[:2] if x.isdigit()]
+sys.exit(0 if v >= [0, 18] else 1)
+PY
+        then
+            echo "peft $PEFT_VER 与 transformers 5 不兼容，升级到 peft>=0.18"
+            "${PIP[@]}" "peft>=0.18" || FAILED+=("peft>=0.18")
+        fi
+    fi
+    if [ "$KISR_SEL" = 1 ]; then
+        if python3 - <<'PY'
+import importlib, importlib.util, sys
+bad = []
+for m in ("transformers", "huggingface_hub", "diffusers", "accelerate", "safetensors"):
+    try: importlib.import_module(m)
+    except Exception as e: bad.append(f"{m}: {type(e).__name__}: {e}")
+try:
+    importlib.util.find_spec("peft") and importlib.import_module("peft")
+except Exception as e:
+    bad.append(f"peft: {type(e).__name__}: {e}")
+try:
+    from transformers.utils import is_torch_available
+    if not is_torch_available(): bad.append("transformers 认不出 torch（torch 版本过低？）")
+except Exception as e:
+    bad.append(f"transformers.utils: {e}")
+import transformers, huggingface_hub
+print(f"kisr 依赖自检: transformers {transformers.__version__} / huggingface_hub {huggingface_hub.__version__}")
+for b in bad: print("  !!", b)
+sys.exit(1 if bad else 0)
+PY
+        then
+            echo "  依赖自检通过"
+        else
+            FAILED+=("kisr(依赖自检)")
+            echo "!! kisr 依赖自检失败。回退办法（kisr 将不可用，其它节点恢复原状）:"
+            if [ -n "$KISR_BACKUP" ]; then
+                echo "     python3 -m pip install -r $KISR_BACKUP && rm -rf $NODES_DIR/$KISR_NAME"
+            else
+                echo "     python3 -m pip install \"transformers>=4.51,<5\" \"huggingface-hub<1\" \"diffusers<0.41\" \"tokenizers<0.23\" && rm -rf $NODES_DIR/$KISR_NAME"
+            fi
+        fi
     fi
 fi
 

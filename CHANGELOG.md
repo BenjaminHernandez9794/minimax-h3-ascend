@@ -3,6 +3,11 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-06（kisr 升级 transformers 5 的兼容保护）
+- 排查 ComfyUI v0.47.0 与本仓库全部节点在 transformers 5.24.1 / huggingface-hub 1.33 / diffusers 0.43 下的 144 处相关导入：全部可用，版本声明无硬冲突。实测发现 peft 0.17.x 与 transformers 5 不兼容。
+- `install_nodes.sh` 选了 `kisr` 时：torch<2.6 跳过 kisr 并提示 `setup.sh --torch 2.7`；numpy<1.26 先单独升 `numpy>=1.26,<2` 并重生成约束；transformers 4→5 前备份 `pip freeze`；装完若 peft<0.18 补升 `peft>=0.18`；最后做依赖自检，失败给出回退命令。
+- 仅在 CPU 环境验证（语法 + 自检脚本），未在 910B 实测。
+
 ## 2026-12-06（Qwen-Image 2.1 角色设定图昇腾适配 + Kandinsky ImageSR 2.0 节点）
 - 新增 `workflows/Qwen-Image-2.1_角色设定图_昇腾适配.json`、`workflows/Qwen-Image-2.1-Turbo_角色设定图_昇腾适配.json`：AusBoss「Qwen Image 2.1 Character Sheet」v1.1 常规版 / Turbo 版（Civitai 3036114）。一张照片出四视角，可加头部特写 / 四种表情、SeedVR2 2x、逐视角重绘。全是 ComfyUI 内置节点 + ComfyUI-AusBoss 纯 Python 节点，模型都是 INT8 ConvRot，节点和连线未改，旁路节点（两版各 16 个，含子图内）原样保留；只在说明卡末尾加了昇腾段落。
 - 新模型清单 `model_lists/qwen_image_2.1_charsheet.txt`：默认常规 UNet + Qwen3-VL TE + VAE（约 17.3GB），标签 `turbo` / `fast`（Viggle Turbo LoRA v0.3）/ `seedvr2`（3B INT8 + EMA VAE）/ `heretic`（FP8 去审查 TE，910B 不建议）/ `kisr`。
