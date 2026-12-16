@@ -3,6 +3,11 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-16（ComfyUI 同步到 v0.49.1）
+- `setup.sh` latest → ComfyUI v0.49.1（`0df3a9ad`）+ 新分支 `ascend-npu-v0.49.1`（v0.49.1 + 3 个昇腾提交 + 1 个兼容修复）与离线补丁 `assets/patches/comfyui-0df3a9ad.patch`（干净 v0.49.1 上 `git apply --check` 通过）。原 v0.47.0 降为 `--profile v0.47.0` 回退；CI pinned 同步。
+- 上游 v0.48 起 MiniMax-H3 的 DiTBlock 在 token 数 >8192 时把 MLP 分两半算（fc1 中间缓冲减半），NPU 分支原样保留；v0.48 也新增无缝平铺（seamless tiling），它的环面布局覆盖整段序列，与补丁的序列并行切片不兼容 → 开启平铺时自动不走序列并行（结果一致，只是没有多卡加速）。
+- 冲突处理：`comfy/sd.py`（上游新增 `comfy.model_state` 导入、VAE `seamless_tiling` 属性，与补丁的 `checkpoint_source`、`inference_mode(False)` 并存）；`comfy/text_encoders/llama.py`（上游 FixedKV `cast` 上下文包住层调用，补丁的张量并行参数 `tp_kwargs` 一并传入）。
+- CPU 单测 31 passed / 4 failed（4 个需 npu 设备，与 v0.47.0 基线一致）。910B 未实测。
 ## 2026-12-07（新增 MiniMax-H3 Image 一图生四宫格分镜昇腾适配工作流）
 - `workflows/MiniMax-H3-Image_四宫格_昇腾适配.json`：输入一张人物图，`TextGenerateV2`（qwen3.5-9B）把一句分镜指令扩写成长描述，H3 Image 直出上下四格连续分镜。
   - 昇腾适配只改两个加载器的 Windows 反斜杠路径：节点 30 `MiniMax-H3\qwen3vl_32b_minimax_h3_int8_convrot.safetensors` → 去掉 `MiniMax-H3\`；节点 31 `MiniMax-H3-image\minimax_h3_image_vae_fp16.safetensors` → 去掉 `MiniMax-H3-image\`。Linux 下 ComfyUI 按文件名找 `text_encoders/`、`vae/`，反斜杠子目录匹配不到。
