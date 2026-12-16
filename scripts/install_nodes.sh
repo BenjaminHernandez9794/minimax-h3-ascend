@@ -2,7 +2,8 @@
 # =============================================================
 # 安装额外的 ComfyUI 自定义节点（克隆/更新 + 装依赖，不会动预装的 torch / torch_npu）
 # 用法: bash scripts/install_nodes.sh [--gh-proxy URL] [--no-install-uv] [--list] <名称|别名|GitHub 地址> ...
-#   名称: goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes ausboss kisr（可用逗号分隔）
+#   名称: goohai rgthree layerstyle easyuse comfyroll t8 t8cache derfuu ghil goohaipe qwenpe encpng fisherpose npumon gguf seedvr2 feihou feihoutools kjnodes ausboss kisr memclean（可用逗号分隔）
+#         memclean = Comfyui-Memory_Cleanup（LAOGOU-666，🎈VRAM/RAM-Cleanup 清显存清内存；只依赖 psutil，Linux 分支走 soft_empty_cache + drop_caches，NPU 可用）
 #         t8     = T8 提示词增强（Qwen Image 2.1 / MiniMax-H3，可接 OpenAI 兼容 API）
 #         t8cache = T8 Qwen-Image 2.1 加速（Block Cache / Spectrum / Sage；Sage 只在 CUDA 上生效，NPU 上自动走原生注意力）
 #         derfuu = Derfuu ModdedNodes（DF_Text_Box 等文本/数值小节点）
@@ -39,6 +40,10 @@
 #         kisr        = Comfyui-Kandinsky-ImageSR-2.0-T8（T8mars，Kandinsky ImageSR 2.0 ×1 修复 / ×2 ×4 超分；上游只认 CUDA，
 #                       安装后自动打本仓库 assets/patches/nodes/kandinsky-imagesr-2.0-t8-npu.patch 让它跑在 NPU 上（eager SDPA，单卡）；
 #                       依赖 diffusers>=0.41、transformers>=5.20，会升级环境里的 transformers；模型 download_models.sh --with kisr）
+#         h3image4grid = memclean,npumon（MiniMax-H3 Image 四宫格工作流 workflows/MiniMax-H3-Image_四宫格_昇腾适配.json；
+#                       其余节点都是 ComfyUI 内置；两个清显存节点工作流里是旁路(mode 4)，装上只是让工作流不显示缺节点。
+#                       工作流末尾的颜色调整用内置 GLSLShader，需系统有 GL/Vulkan 栈，无头昇腾机先 apt 装 mesa-vulkan-drivers，
+#                       缺了只影响最后一张调色图，主四宫格图(第一个保存节点)照常出）
 #         qwen21sheet = ausboss,npumon（Qwen-Image 2.1 角色设定图工作流 workflows/Qwen-Image-2.1*_角色设定图_昇腾适配.json；
 #                       模型 download_models.sh -l qwen_image_2.1_charsheet.txt）
 #   也可直接写 https://github.com/<作者>/<仓库>
@@ -79,6 +84,7 @@ declare -A NODE_URL=(
     [vosr2]=https://github.com/ylchen333/ComfyUI-VOSR2.git
     [ausboss]=https://github.com/ausboss/ComfyUI-AusBoss.git
     [kisr]=https://github.com/T8mars/Comfyui-Kandinsky-ImageSR-2.0-T8.git
+    [memclean]=https://github.com/LAOGOU-666/Comfyui-Memory_Cleanup.git
 )
 declare -A NODE_ALIAS=(
     [qwen21]="goohai goohaipe rgthree layerstyle t8 encpng fisherpose npumon"
@@ -90,6 +96,7 @@ declare -A NODE_ALIAS=(
     [mosst2i]="goohai rgthree easyuse kjnodes layerstyle essentials zzm wasns pysssss npumon"
     [vosr2sr]="goohai easyuse layerstyle vosr2 npumon"
     [qwen21sheet]="ausboss npumon"
+    [h3image4grid]="memclean npumon"
 )
 
 ITEMS=()
