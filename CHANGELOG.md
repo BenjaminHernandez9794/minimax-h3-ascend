@@ -3,6 +3,12 @@
 > 这个仓库是**活的** —— 每次真机实测、每个新机型、每个新坑都会记在这里。
 > 如果你看到某个仓库内容和这里一模一样但**没有后续更新**，那大概率是搬运的死仓库。
 
+## 2026-12-16（ComfyUI 同步到 v0.49.1）
+- `setup.sh` latest → ComfyUI v0.49.1（`0df3a9ad`）+ 新分支 `ascend-npu-v0.49.1`（v0.49.1 + 3 个昇腾提交 + 1 个兼容修复）与离线补丁 `assets/patches/comfyui-0df3a9ad.patch`（干净 v0.49.1 上 `git apply --check` 通过）。原 v0.47.0 降为 `--profile v0.47.0` 回退；CI pinned 同步。
+- 上游 v0.48 起 MiniMax-H3 的 DiTBlock 在 token 数 >8192 时把 MLP 分两半算（fc1 中间缓冲减半），NPU 分支原样保留；v0.48 也新增无缝平铺（seamless tiling），它的环面布局覆盖整段序列，与补丁的序列并行切片不兼容 → 开启平铺时自动不走序列并行（结果一致，只是没有多卡加速）。
+- 冲突处理：`comfy/sd.py`（上游新增 `comfy.model_state` 导入、VAE `seamless_tiling` 属性，与补丁的 `checkpoint_source`、`inference_mode(False)` 并存）；`comfy/text_encoders/llama.py`（上游 FixedKV `cast` 上下文包住层调用，补丁的张量并行参数 `tp_kwargs` 一并传入）。
+- CPU 单测 31 passed / 4 failed（4 个需 npu 设备，与 v0.47.0 基线一致）。910B 未实测。
+
 ## 2026-12-06（Qwen-Image 2.1 角色设定图昇腾适配 + Kandinsky ImageSR 2.0 节点）
 - 新增 `workflows/Qwen-Image-2.1_角色设定图_昇腾适配.json`、`workflows/Qwen-Image-2.1-Turbo_角色设定图_昇腾适配.json`：AusBoss「Qwen Image 2.1 Character Sheet」v1.1 常规版 / Turbo 版（Civitai 3036114）。一张照片出四视角，可加头部特写 / 四种表情、SeedVR2 2x、逐视角重绘。全是 ComfyUI 内置节点 + ComfyUI-AusBoss 纯 Python 节点，模型都是 INT8 ConvRot，节点和连线未改，旁路节点（两版各 16 个，含子图内）原样保留；只在说明卡末尾加了昇腾段落。
 - 新模型清单 `model_lists/qwen_image_2.1_charsheet.txt`：默认常规 UNet + Qwen3-VL TE + VAE（约 17.3GB），标签 `turbo` / `fast`（Viggle Turbo LoRA v0.3）/ `seedvr2`（3B INT8 + EMA VAE）/ `heretic`（FP8 去审查 TE，910B 不建议）/ `kisr`。
