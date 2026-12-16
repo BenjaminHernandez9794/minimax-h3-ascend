@@ -8,6 +8,15 @@
 - 上游 v0.48 起 MiniMax-H3 的 DiTBlock 在 token 数 >8192 时把 MLP 分两半算（fc1 中间缓冲减半），NPU 分支原样保留；v0.48 也新增无缝平铺（seamless tiling），它的环面布局覆盖整段序列，与补丁的序列并行切片不兼容 → 开启平铺时自动不走序列并行（结果一致，只是没有多卡加速）。
 - 冲突处理：`comfy/sd.py`（上游新增 `comfy.model_state` 导入、VAE `seamless_tiling` 属性，与补丁的 `checkpoint_source`、`inference_mode(False)` 并存）；`comfy/text_encoders/llama.py`（上游 FixedKV `cast` 上下文包住层调用，补丁的张量并行参数 `tp_kwargs` 一并传入）。
 - CPU 单测 31 passed / 4 failed（4 个需 npu 设备，与 v0.47.0 基线一致）。910B 未实测。
+## 2026-12-07（新增 MiniMax-H3 Image 一图生四宫格分镜昇腾适配工作流）
+- `workflows/MiniMax-H3-Image_四宫格_昇腾适配.json`：输入一张人物图，`TextGenerateV2`（qwen3.5-9B）把一句分镜指令扩写成长描述，H3 Image 直出上下四格连续分镜。
+  - 昇腾适配只改两个加载器的 Windows 反斜杠路径：节点 30 `MiniMax-H3\qwen3vl_32b_minimax_h3_int8_convrot.safetensors` → 去掉 `MiniMax-H3\`；节点 31 `MiniMax-H3-image\minimax_h3_image_vae_fp16.safetensors` → 去掉 `MiniMax-H3-image\`。Linux 下 ComfyUI 按文件名找 `text_encoders/`、`vae/`，反斜杠子目录匹配不到。
+  - 其余节点全是 ComfyUI 内置，无 Sage / comfy-kitchen / nvfp4 / Windows .pyd 的启用节点，不用动。两个清显存节点（VRAMCleanup/RAMCleanup）工作流里本就是旁路(mode 4)，连线原样保留。
+  - 主图条件编码器用默认 qwen3vl-32B int8；提示词增强编码器 qwen3.5-9B 用工作流自带的 `w4a8_gptq`（内部 `asym_w4a8_int8`：int4 权重 + fp8 组缩放），走仓库 NPU INT8 补丁（`npu_quant_matmul`，不支持的形状自动 `dequantize()` 成 bf16 跑 `F.linear`），910B 可用；报错可换 int8_convrot。
+  - 末尾「颜色调整」子图用内置 `GLSLShader`（EGL/ANGLE + Vulkan）。无头昇腾机需装软件 GL/Vulkan 栈（`apt install mesa-vulkan-drivers`，走 llvmpipe CPU）；缺了只有这一张调色图失败，主四宫格图在它之前的保存节点已落盘。
+- `scripts/install_nodes.sh`：新增 `memclean`（LAOGOU-666/Comfyui-Memory_Cleanup，仅依赖 psutil，Linux 分支 soft_empty_cache + drop_caches，NPU 可用）和别名 `h3image4grid = memclean,npumon`。
+- `model_lists/h3_image_upscale.txt`：与 12K 放大共用一个清单，新增标签 `grid4`（qwen3.5-9B w4a8_gptq，约 7.3GB）和 `grid4_int8`（int8_convrot 替代，约 9.7GB）。四宫格 = `--with grid4`。
+- README 工作流计数 23 → 24。未在 910B 实测（转换/路径为静态核对，GLSL 在 aarch64 沙箱用 llvmpipe 跑通）。
 
 ## 2026-12-06（Qwen-Image 2.1 角色设定图昇腾适配 + Kandinsky ImageSR 2.0 节点）
 - 新增 `workflows/Qwen-Image-2.1_角色设定图_昇腾适配.json`、`workflows/Qwen-Image-2.1-Turbo_角色设定图_昇腾适配.json`：AusBoss「Qwen Image 2.1 Character Sheet」v1.1 常规版 / Turbo 版（Civitai 3036114）。一张照片出四视角，可加头部特写 / 四种表情、SeedVR2 2x、逐视角重绘。全是 ComfyUI 内置节点 + ComfyUI-AusBoss 纯 Python 节点，模型都是 INT8 ConvRot，节点和连线未改，旁路节点（两版各 16 个，含子图内）原样保留；只在说明卡末尾加了昇腾段落。

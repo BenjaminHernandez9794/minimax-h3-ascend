@@ -171,6 +171,8 @@ bash scripts/install_nodes.sh --list    # 可选名称与别名
 
 **MiniMax-H3 图像高清修复 / 12K 直出**（孤海 Goohaitools「Minimax H3 图像高清修复 分块」节点）：`workflows/Minimax H3 图像高清修复 12K直出_昇腾适配.json`，同目录带《…使用说明.md》。昇腾适配只改一处——文本编码器从 `qwen3vl_32b_minimax_h3_nvfp4_awq`（NVIDIA FP4，昇腾不支持）换成 `qwen3vl_32b_minimax_h3_int8_convrot`；节点内部走原生采样，无 N 卡专用核。节点 `bash scripts/install_nodes.sh goohai`，模型 `bash scripts/download_models.sh -l h3_image_upscale.txt`（约 49GB）。放大 LoRA `minimax-H3-image-高清放大_GH` 是作者自带、无公开镜像，LoRA 选「无」亦可跑。
 
+**MiniMax-H3 Image 一图生四宫格分镜**（`workflows/MiniMax-H3-Image_四宫格_昇腾适配.json`）：输入一张人物图，`TextGenerateV2` 用 qwen3.5-9B 把你的一句分镜指令扩写成长描述，H3 Image 据此直出上下排列的四格连续分镜。昇腾适配只改两个加载器把 Windows 反斜杠路径去掉（`MiniMax-H3\qwen3vl…`→`qwen3vl…`、`MiniMax-H3-image\…vae…`→`…vae…`），编码器就用默认的 qwen3vl-32B int8；提示词增强用的 qwen3.5-9B `w4a8_gptq`（内部 asym_w4a8_int8，走仓库 NPU INT8 补丁）。节点 `bash scripts/install_nodes.sh h3image4grid`（两个清显存节点工作流里是旁路，装上免得报缺节点；其余全是内置），模型与 12K 放大共用一个清单：`bash scripts/download_models.sh -l h3_image_upscale.txt --with grid4`（约 57GB，比 12K 多一个 7.3GB 的增强编码器）。工作流最后一步调色用内置 `GLSLShader`，需要系统 GL/Vulkan 栈（无头机 `apt install mesa-vulkan-drivers`）；缺了只影响最后那张调色图，主四宫格图照常出。w4a8 在你的环境报错就换 `--with grid4_int8` 的 int8 版。
+
 **MiniMax-H3 Remix 人物替换长视频**（FeiHou Easy H3 一键工作流）：别名 `h3remix` 一次装好 `feihou`（FX-FeiHou/ComfyUI-FeiHou-Easy-H3）、`feihoutools`（工具箱，VideoCombineV2 等）和 `kjnodes`（kijai，GetNode/SetNode）。单独装：`bash scripts/install_nodes.sh h3remix`。昇腾适配工作流 `workflows/MiniMax-H3-Remix_人物替换长视频_昇腾适配.json` 已移除整条「MiniMax H3 Attentions」子图（SageAttention / BlockSparse / comfy-kitchen INT8 注意力都是 CUDA 专用，昇腾上不可用或自动回退），模型直通走原生注意力。模型用 `*_int8_convrot.safetensors`。注意：第二段增强 `FeiHouEasyH3SampleEnhancer2nd` 用的 3D latent upscaler 依赖 `comfy_kitchen` 核，昇腾若报错先把该节点旁路；`install_nodes.sh` 只装 requirements、不跑 FeiHou 的 `install.py`（其 GGUF 选择在昇腾上用不到）。 模型用 `bash scripts/download_models.sh -l h3_remix.txt`（默认约 57.9GB：H3 主模型/文本编码器/VAE 同 `ascend.txt` 来源 + Viggle Remake 替换 LoRA + 换脸用的 `face_yolov8m` 和 insightface `buffalo_l`；第二段 3D 放大模型要用再 `--with enhancer`，提示词本地 GGUF 需自备或填 API）。
 
 **NPU 监控**：`qwen21`、`qwen21-full`、`moss`、`moss-full`、`qwen21sheet` 等别名都包含 `npumon`（ComfyuUI_npu_monitor），界面上出现可拖动的悬浮栏，实时显示 NPU 显存、AI Core 占用、温度、功耗和系统 RAM；还有一个 `NPU Monitor (Stats)` 节点（`utils/NPU Monitor`）可在某步执行后记录占用。数据来自 `npu-smi info`，不在 PATH 时设 `NPU_SMI_PATH`；依赖仅 psutil。单独装：`bash scripts/install_nodes.sh npumon`。
@@ -318,7 +320,7 @@ git clone https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git
 │   └── ...
 ├── nodes/                      # 随仓库分发的自定义节点（Goohai-ImageLibrary-Comfyui）
 ├── model_lists/                # 模型下载清单（ascend.txt / nvidia.txt，格式见其 README）
-├── workflows/                  # 23 个工作流 JSON
+├── workflows/                  # 24 个工作流 JSON
 ├── assets/                     # 昇腾适配补丁 + 验证版节点 + 演示图
 ├── docs/
 │   ├── 出片操作手册.md
